@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Crafting Clarity in Every Address | PropNexus India</title>
+  <meta name="description" content="PropNexus is a technology-driven real estate platform delivering verified listings, spatial previews, and frictionless digital closing across India's premier property markets." />
+  <link rel="canonical" href="https://propnexus.in/about.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://propnexus.in/about.html" />
+  <meta property="og:title" content="About Us — Crafting Clarity in Every Address | PropNexus India" />
+  <meta property="og:description" content="Redefining property discovery across Chandigarh, Gurugram, Mumbai, and Bengaluru with verified listings and architectural clarity." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=85" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="PropNexus" />
+
+  <!-- Google Fonts (Fraunces + Inter + IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP 3.12, ScrollTrigger, & Lenis Smooth Inertia Scrolling -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js"></script>
+
+  <style>
+    /* Lenis Smooth Scroll */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    :root {
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* PropNexus Palette */
+      --color-ink-900: #14120F;
+      --color-ink-800: #1B1815;
+      --color-ink-700: #292622;
+      --color-ink-500: #565A63; /* Slate */
+      --color-ink-400: #767B86;
+      --color-ink-300: #A2A7B2;
+      --color-bone: #F6F2EA;
+      --color-bone-pure: #FAF8F4;
+      --color-bone-dark: #EDE7DC;
+      --color-brass: #A9812F;
+      --color-brass-light: #C49E4A;
+      --color-rust: #8C3F27;
+      --color-slate: #565A63;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --hairline-light: rgba(20, 18, 15, 0.12);
+      --hairline-dark: rgba(255, 255, 255, 0.14);
+      --hairline-brass: rgba(169, 129, 47, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; background-color: var(--color-bone); color: var(--color-ink-900); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { overflow-x: hidden; min-height: 100vh; line-height: 1.6; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; outline: none; }
+    input, select, textarea { font-family: inherit; outline: none; }
+
+    .container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 2rem; }
+    .container-wide { width: 100%; max-width: 1520px; margin: 0 auto; padding: 0 2rem; }
+
+    /* Typography Utilities */
+    .font-mono-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: 600;
+      color: var(--color-brass);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .font-mono-eyebrow.dark { color: var(--color-brass-light); }
+    .font-mono-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 18px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .display-serif-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 350;
+      letter-spacing: -0.03em;
+    }
+
+    .two-tone-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+    .two-tone-heading .solid { color: var(--color-ink-900); font-weight: 500; }
+    .two-tone-heading .muted { color: var(--color-slate); font-style: italic; font-weight: 300; }
+
+    .diamond-divider {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--color-brass);
+      font-size: 0.75rem;
+      margin: 1.25rem 0;
+    }
+    .diamond-divider::before, .diamond-divider::after {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background-color: var(--color-brass);
+      opacity: 0.4;
+    }
+
+    /* Buttons */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      border-radius: 9999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 300ms var(--ease-out-expo), background-color 250ms ease, box-shadow 300ms ease, border-color 250ms ease;
+      will-change: transform;
+    }
+    .pill-btn-black { background-color: var(--color-ink-900); color: #ffffff; box-shadow: 0 4px 16px rgba(20, 18, 15, 0.2); }
+    .pill-btn-black:hover { background-color: var(--color-ink-700); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(20, 18, 15, 0.3); }
+    .pill-btn-white { background-color: #ffffff; color: var(--color-ink-900); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12); }
+    .pill-btn-white:hover { background-color: var(--color-bone); transform: translateY(-2px); }
+    .pill-btn-outline { border: 1px solid var(--hairline-light); color: var(--color-ink-900); background-color: transparent; }
+    .pill-btn-outline:hover { background-color: var(--color-ink-900); color: #ffffff; transform: translateY(-2px); }
+    .pill-btn-outline-white { border: 1px solid rgba(255, 255, 255, 0.4); color: #ffffff; background-color: transparent; }
+    .pill-btn-outline-white:hover { background-color: #ffffff; color: var(--color-ink-900); border-color: #ffffff; transform: translateY(-2px); }
+
+    /* Sticky Nav */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.25rem 0;
+      transition: all 350ms var(--ease-out-expo);
+      background: linear-gradient(180deg, rgba(20, 18, 15, 0.75) 0%, rgba(20, 18, 15, 0.3) 75%, transparent 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .site-header.scrolled {
+      background: rgba(246, 242, 234, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--hairline-light);
+      padding: 0.85rem 0;
+      box-shadow: 0 10px 30px rgba(20, 18, 15, 0.06);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .brand-logo {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.55rem;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: color 250ms ease;
+    }
+    .brand-logo .dot { width: 5px; height: 5px; border-radius: 50%; background-color: var(--color-brass); display: inline-block; margin-top: 0.15rem; }
+    .site-header.scrolled .brand-logo { color: var(--color-ink-900); }
+    .nav-menu { display: flex; align-items: center; gap: 2.25rem; list-style: none; }
+    .nav-item a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      position: relative;
+      padding: 0.25rem 0;
+      transition: color 200ms ease;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+    .nav-item a:hover, .nav-item.active a { color: #ffffff; }
+    .nav-item.active a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--color-brass-light);
+    }
+    .site-header.scrolled .nav-item a { color: var(--color-ink-700); font-weight: 500; text-shadow: none; }
+    .site-header.scrolled .nav-item a:hover, .site-header.scrolled .nav-item.active a { color: var(--color-ink-900); font-weight: 600; }
+    .site-header.scrolled .nav-item.active a::after { background-color: var(--color-brass); }
+    .site-header .nav-actions .pill-btn-black {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+    }
+    .site-header .nav-actions .pill-btn-black:hover { background-color: #ffffff; color: var(--color-ink-900); }
+    .site-header.scrolled .nav-actions .pill-btn-black { background-color: var(--color-ink-900); color: #ffffff; border: 1px solid transparent; }
+    .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; padding: 0.5rem; }
+    .mobile-menu-btn span { display: block; width: 24px; height: 2px; background: #ffffff; }
+    .site-header.scrolled .mobile-menu-btn span { background: var(--color-ink-900); }
+
+    /* ========================================================
+       SECTION 1: HERO (Full-bleed Aerial Photo)
+       ======================================================== */
+    .about-hero {
+      position: relative;
+      width: 100%;
+      min-height: 90vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 12rem 0 6.5rem;
+      background-color: var(--color-ink-900);
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .about-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .about-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      filter: brightness(0.85);
+      transform: scale(1.04);
+      transition: transform 1.8s var(--ease-out-expo);
+    }
+    .about-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 18, 15, 0.4) 0%, rgba(20, 18, 15, 0.2) 40%, rgba(20, 18, 15, 0.85) 90%, rgba(20, 18, 15, 0.98) 100%);
+      z-index: 2;
+    }
+    .about-hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 960px;
+    }
+    .about-hero-headline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(3.2rem, 6.2vw, 5.8rem);
+      line-height: 1.04;
+      font-weight: 350;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 1.75rem;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+    .about-hero-subhead {
+      font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+      line-height: 1.7;
+      color: rgba(246, 242, 234, 0.88);
+      max-width: 820px;
+      font-weight: 350;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Floating WhatsApp-Style Chat Bubble (Bottom-Right) */
+    .floating-chat-bubble {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: #ffffff;
+      color: var(--color-ink-900);
+      padding: 0.75rem 1.25rem;
+      border-radius: 9999px;
+      box-shadow: 0 12px 36px rgba(20, 18, 15, 0.2);
+      border: 1px solid var(--hairline-light);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 300ms var(--ease-out-expo);
+      animation: floatWidget 4s ease-in-out infinite;
+    }
+    .floating-chat-bubble:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 18px 45px rgba(20, 18, 15, 0.28);
+    }
+    .floating-chat-bubble .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      position: relative;
+    }
+    .floating-chat-bubble .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.4);
+      animation: recordPulse 1.8s infinite;
+    }
+    @keyframes floatWidget {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ========================================================
+       SECTION 2: INTRO + STATS (Scroll-Scrub Reveal Headline)
+       ======================================================== */
+    .intro-stats-section {
+      padding: 9rem 0 8rem;
+      background-color: var(--color-bone);
+      position: relative;
+    }
+    .intro-stats-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .scrub-headline-wrap {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      line-height: 1.12;
+      font-style: italic;
+      font-weight: 350;
+      letter-spacing: -0.025em;
+      margin-bottom: 4rem;
+    }
+    .scrub-token {
+      display: inline;
+      color: rgba(20, 18, 15, 0.2);
+      filter: blur(2px);
+      transition: color 350ms ease, filter 350ms ease;
+    }
+    .scrub-token.active {
+      color: var(--color-ink-900);
+      filter: blur(0);
+    }
+    .stats-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      border-top: 1px solid var(--hairline-light);
+      padding-top: 2.5rem;
+    }
+    .stat-trio-item .stat-val {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 3.2vw, 3.2rem);
+      font-weight: 600;
+      color: var(--color-ink-900);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .stat-trio-item .stat-desc {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-slate);
+      line-height: 1.4;
+    }
+    .intro-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .intro-body-copy {
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--color-ink-700);
+    }
+    .intro-body-copy p + p { margin-top: 1.25rem; }
+    .intro-render-frame {
+      width: 100%;
+      height: 380px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(20, 18, 15, 0.12);
+      border: 1px solid var(--hairline-light);
+    }
+    .intro-render-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 800ms var(--ease-out-expo);
+    }
+    .intro-render-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    /* ========================================================
+       SECTION 3: THE PRINCIPLES BEHIND EVERYTHING WE BUILD
+       ======================================================== */
+    .principles-section {
+      padding: 8.5rem 0 0;
+      background-color: var(--color-bone-pure);
+      position: relative;
+    }
+    .principles-header {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 4.5rem;
+    }
+    .principles-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.25rem;
+      position: relative;
+      z-index: 10;
+      margin-bottom: 5rem; /* Clean positive margin, avoiding any overlap on the image below */
+    }
+    .principle-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 20px 50px rgba(20, 18, 15, 0.06);
+      border: 1px solid var(--hairline-light);
+      display: flex;
+      flex-direction: column;
+      transition: transform 400ms var(--ease-out-expo), box-shadow 400ms ease;
+    }
+    .principle-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 70px rgba(20, 18, 15, 0.12);
+    }
+    .principle-num {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      line-height: 1;
+      font-weight: 500;
+      color: var(--color-brass);
+      margin-bottom: 1.25rem;
+    }
+    .principle-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--color-ink-900);
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--hairline-brass);
+      margin-bottom: 1.5rem;
+    }
+    .principle-text {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--color-slate);
+    }
+    .principles-photo-strip {
+      width: 100%;
+      height: 520px;
+      position: relative;
+      overflow: hidden;
+      display: block;
+      border-top: 1px solid var(--hairline-light);
+      border-bottom: 1px solid var(--hairline-light);
+    }
+    .principles-photo-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 50%;
+      filter: brightness(0.92);
+      transition: transform 1.2s var(--ease-out-expo);
+    }
+    .principles-photo-strip:hover img {
+      transform: scale(1.03);
+    }
+
+    /* ========================================================
+       SECTION 4: FULL-BLEED CTA BAND
+       ======================================================== */
+    .fullbleed-cta-band {
+      position: relative;
+      width: 100%;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 7rem 0;
+      background-color: var(--color-ink-900);
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .cta-band-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .cta-band-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      filter: brightness(0.7);
+    }
+    .cta-band-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(20, 18, 15, 0.3) 0%, rgba(20, 18, 15, 0.75) 45%, rgba(20, 18, 15, 0.95) 100%);
+      z-index: 2;
+    }
+    .cta-band-content {
+      position: relative;
+      z-index: 3;
+      max-width: 680px;
+      margin-left: auto;
+      text-align: right;
+    }
+    .cta-band-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+      line-height: 1.4;
+      font-weight: 350;
+      color: #ffffff;
+      margin-bottom: 2.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    /* ========================================================
+       SECTION 5: OUR LATEST DEVELOPMENTS
+       ======================================================== */
+    .developments-section {
+      padding: 9rem 0;
+      background-color: var(--color-bone);
+    }
+    .developments-header {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 4.5rem;
+    }
+    .developments-subtext {
+      font-size: 1.1rem;
+      color: var(--color-slate);
+      line-height: 1.65;
+      margin-top: 1rem;
+    }
+    .developments-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.25rem;
+      margin-bottom: 4rem;
+    }
+    .dev-card {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(20, 18, 15, 0.06);
+      border: 1px solid var(--hairline-light);
+      display: flex;
+      flex-direction: column;
+      transition: transform 400ms var(--ease-out-expo), box-shadow 400ms ease;
+    }
+    .dev-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(20, 18, 15, 0.14);
+    }
+    .dev-card-media {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+    }
+    .dev-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 700ms var(--ease-out-expo);
+    }
+    .dev-card:hover .dev-card-media img {
+      transform: scale(1.05);
+    }
+    .dev-tag-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(20, 18, 15, 0.85);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.35rem 0.8rem;
+      border-radius: 9999px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .dev-card-body {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .dev-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--color-ink-900);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.015em;
+    }
+    .dev-card-desc {
+      font-size: 0.92rem;
+      color: var(--color-slate);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+    .dev-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--hairline-light);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--color-ink-700);
+    }
+    .developments-cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    /* ========================================================
+       SECTION 6: LEADING WITH EXPERTISE & VISION (Team Section)
+       ======================================================== */
+    .team-section {
+      padding: 9rem 0;
+      background-color: var(--color-bone-pure);
+      border-top: 1px solid var(--hairline-light);
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .team-left-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .team-left-col p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--color-slate);
+      margin-bottom: 2rem;
+    }
+    .team-cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .team-member-card {
+      position: relative;
+      height: 420px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 45px rgba(20, 18, 15, 0.12);
+      border: 1px solid var(--hairline-light);
+    }
+    .team-member-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 700ms var(--ease-out-expo);
+    }
+    .team-member-card:hover img {
+      transform: scale(1.06);
+    }
+    .team-member-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(20, 18, 15, 0.8) 75%, rgba(20, 18, 15, 0.96) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.75rem 1.25rem;
+      color: #ffffff;
+    }
+    .team-member-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .team-member-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-brass-light);
+      line-height: 1.4;
+    }
+
+    /* ========================================================
+       SECTION 7: AI GEOSPATIAL REGIONAL INTELLIGENCE MAP
+       ======================================================== */
+    .regional-map-section {
+      padding: 9.5rem 0;
+      background: radial-gradient(circle at 75% 50%, #15181e 0%, #0c0d10 60%, #07080a 100%);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .regional-map-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(169, 129, 47, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(169, 129, 47, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .regional-map-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 4.5rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .ai-tag-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(169, 129, 47, 0.12);
+      border: 1px solid rgba(169, 129, 47, 0.35);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #dfb75c;
+      margin-bottom: 1.25rem;
+    }
+    .ai-live-beacon {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #00ffaa;
+      box-shadow: 0 0 10px #00ffaa;
+      animation: aiPulseBeacon 1.8s infinite alternate;
+    }
+    @keyframes aiPulseBeacon {
+      0% { opacity: 0.4; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.25); }
+    }
+    .map-intro-text {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: rgba(246, 242, 234, 0.75);
+      margin: 1.25rem 0 2rem;
+    }
+    
+    /* AI Micro-Market Telemetry Cards Grid */
+    .map-cities-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .map-city-item {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(20, 22, 27, 0.75) 100%);
+      padding: 1.1rem 1.15rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: all 280ms var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .map-city-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: rgba(169, 129, 47, 0.4);
+      transition: background 250ms ease, width 250ms ease;
+    }
+    .map-city-item:hover, .map-city-item.active-hover {
+      background: linear-gradient(135deg, rgba(169, 129, 47, 0.16) 0%, rgba(24, 28, 36, 0.95) 100%);
+      border-color: rgba(169, 129, 47, 0.65);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 20px rgba(169, 129, 47, 0.18);
+    }
+    .map-city-item:hover::before, .map-city-item.active-hover::before {
+      background: #dfb75c;
+      width: 4px;
+      box-shadow: 0 0 12px #dfb75c;
+    }
+    
+    .card-top-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+    }
+    .node-code {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #dfb75c;
+      letter-spacing: 0.12em;
+    }
+    .node-ai-score {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(0, 255, 170, 0.1);
+      color: #00ffaa;
+      border: 1px solid rgba(0, 255, 170, 0.25);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .node-ai-score::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #00ffaa;
+    }
+    .card-city-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-sub-corridor {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(246, 242, 234, 0.65);
+      line-height: 1.35;
+      margin-bottom: 0.65rem;
+    }
+    .card-gps-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.5rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .card-gps-coords {
+      color: rgba(223, 183, 92, 0.9);
+      font-weight: 600;
+    }
+    .card-vector-badge {
+      color: #00ffaa;
+      font-weight: 600;
+    }
+
+    /* SVG Map Visual Frame */
+    .map-visual-frame {
+      position: relative;
+      width: 100%;
+      height: 590px;
+      background: radial-gradient(circle at 50% 45%, #181c24 0%, #0c0e12 70%, #060709 100%);
+      border-radius: 24px;
+      border: 1px solid rgba(169, 129, 47, 0.3);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), inset 0 0 40px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+    .map-visual-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 65%, rgba(6, 7, 9, 0.85) 100%);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Telemetry HUD Overlays on Map */
+    .map-top-hud {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.75rem;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+    .map-top-hud strong {
+      color: #dfb75c;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+    }
+    .map-top-hud span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .map-bottom-hud {
+      position: absolute;
+      bottom: 1.25rem;
+      right: 1.5rem;
+      z-index: 10;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.4);
+      background: rgba(12, 14, 18, 0.8);
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .map-svg-canvas {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Animated AI Radar Scanner Line */
+    .radar-sweep-group {
+      transform-origin: 300px 330px;
+      animation: radarRotate 10s linear infinite;
+    }
+    @keyframes radarRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Animated Flowing Data Vectors */
+    .neural-data-stream {
+      stroke-dasharray: 6 6;
+      animation: neuralStreamFlow 1.8s linear infinite;
+    }
+    @keyframes neuralStreamFlow {
+      0% { stroke-dashoffset: 24; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    /* Map Pin Marker Animations */
+    .map-pin-node {
+      cursor: pointer;
+      transition: transform 300ms var(--ease-out-expo);
+    }
+    .map-pin-node:hover, .map-pin-node.is-active {
+      transform: scale(1.15);
+    }
+    .map-pin-node.is-active .map-pulse-ring,
+    .map-pin-node:hover .map-pulse-ring {
+      stroke: #00ffaa;
+      animation-duration: 1.2s;
+    }
+    .map-pin-node.is-active .pin-core,
+    .map-pin-node:hover .pin-core {
+      fill: #00ffaa;
+      filter: drop-shadow(0 0 8px #00ffaa);
+    }
+    .map-pulse-ring {
+      animation: mapPulseRing 2.4s infinite ease-out;
+      transform-origin: center;
+    }
+    @keyframes mapPulseRing {
+      0% { r: 6; opacity: 0.95; stroke-width: 2; }
+      50% { opacity: 0.5; }
+      100% { r: 26; opacity: 0; stroke-width: 0.5; }
+    }
+
+    /* Tooltip / Node Label Hover */
+    .node-data-bubble {
+      opacity: 0.92;
+      transition: opacity 250ms ease, transform 250ms var(--ease-out-expo);
+    }
+    .map-pin-node:hover .node-data-bubble,
+    .map-pin-node.is-active .node-data-bubble {
+      opacity: 1;
+    }
+
+    /* ========================================================
+       SECTION 8: LIFESTYLE / MARKET FILMSTRIP
+       ======================================================== */
+    .filmstrip-section {
+      padding: 9rem 0;
+      background-color: var(--color-bone);
+      overflow: hidden;
+    }
+    .filmstrip-header {
+      margin-bottom: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .filmstrip-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filmstrip-tile {
+      display: flex;
+      flex-direction: column;
+      transition: transform 400ms var(--ease-out-expo);
+    }
+    .filmstrip-tile:hover {
+      transform: translateY(-8px);
+    }
+    .filmstrip-tile:nth-child(even) {
+      margin-top: 3.5rem; /* Staggered height effect */
+    }
+    .filmstrip-img-wrap {
+      width: 100%;
+      height: 380px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(20, 18, 15, 0.08);
+      border: 1px solid var(--hairline-light);
+      margin-bottom: 1.25rem;
+      background: #000;
+    }
+    .filmstrip-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 800ms var(--ease-out-expo);
+    }
+    .filmstrip-tile:hover .filmstrip-img-wrap img {
+      transform: scale(1.06);
+    }
+    .filmstrip-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-ink-900);
+      margin-bottom: 0.35rem;
+    }
+    .filmstrip-desc {
+      font-size: 0.88rem;
+      color: var(--color-slate);
+      line-height: 1.5;
+    }
+
+    /* ========================================================
+       SECTION 9: SHARED FOOTER
+       ======================================================== */
+    .site-footer {
+      background-color: var(--color-ink-900);
+      color: #ffffff;
+      padding: 7rem 0 3.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 4rem;
+      margin-bottom: 5rem;
+    }
+    .footer-brand h3 {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.8rem;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.03em;
+    }
+    .footer-brand p {
+      color: rgba(246, 242, 234, 0.65);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 340px;
+    }
+    .footer-col h4 {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--color-brass-light);
+      margin-bottom: 1.5rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+    .footer-col a { color: rgba(255, 255, 255, 0.7); font-size: 0.92rem; transition: color 200ms ease; }
+    .footer-col a:hover { color: #ffffff; }
+    .footer-wordmark-wrap {
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 3rem 0;
+      margin-bottom: 2.5rem;
+    }
+    .footer-oversized-wordmark {
+      font-family: var(--font-serif);
+      font-size: clamp(3.5rem, 11vw, 9.5rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.06);
+      line-height: 1;
+      text-transform: uppercase;
+      user-select: none;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    /* Modals & Backdrop */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 15, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 300ms ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 520px;
+      padding: 2.5rem;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+      transform: translateY(20px);
+      transition: transform 350ms var(--ease-out-expo);
+    }
+    .modal-overlay.open .modal-card { transform: translateY(0); }
+    .modal-close-btn {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 1.5rem;
+      color: var(--color-slate);
+      cursor: pointer;
+    }
+    .modal-form-group { margin-bottom: 1.25rem; }
+    .modal-form-label { display: block; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--color-ink-700); }
+    .modal-input { width: 100%; padding: 0.85rem 1.15rem; border-radius: 10px; border: 1px solid var(--hairline-light); font-size: 0.95rem; }
+    .modal-input:focus { border-color: var(--color-brass); }
+
+    /* Toast */
+    .toast-notification {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      background: var(--color-ink-900);
+      color: #ffffff;
+      padding: 1rem 1.75rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      z-index: 3000;
+      transform: translateY(-50px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 300ms var(--ease-out-expo);
+      border-left: 4px solid var(--color-brass);
+    }
+    .toast-notification.show { transform: translateY(0); opacity: 1; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .intro-stats-grid, .regional-map-grid, .team-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+      .principles-cards-grid { grid-template-columns: 1fr; margin-bottom: 3.5rem; }
+      .developments-grid, .team-cards-row, .filmstrip-row { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .filmstrip-tile:nth-child(even) { margin-top: 0; }
+    }
+    @media (max-width: 768px) {
+      .nav-menu { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .developments-grid, .team-cards-row, .filmstrip-row, .stats-trio, .footer-grid, .map-cities-list { grid-template-columns: 1fr; }
+      .cta-band-content { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. NAVIGATION -->
+  <header class="site-header" id="siteHeader">
+    <div class="container-wide">
+      <div class="nav-inner">
+        <a href="../index.html" class="brand-logo">PROPNEXUS<span class="dot"></span></a>
+        <nav>
+          <ul class="nav-menu">
+            <li class="nav-item"><a href="../index.html">Home</a></li>
+            <li class="nav-item"><a href="../buy.html">Buy</a></li>
+            <li class="nav-item"><a href="../sell.html">Sell</a></li>
+            <li class="nav-item"><a href="../rent.html">Rent</a></li>
+            <li class="nav-item"><a href="../search.html">Search Map</a></li>
+            <li class="nav-item active"><a href="../about.html">About &amp; Agents</a></li>
+            <li class="nav-item"><a href="../blog.html">Blog</a></li>
+            <li class="nav-item"><a href="../brochure.html">Brochure</a></li>
+            <li class="nav-item"><a href="../contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <a href="javascript:void(0)" onclick="openSignInModal()" class="pill-btn pill-btn-black">Sign In</a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       SECTION 1: HERO
+       ======================================================== -->
+  <section class="about-hero" id="hero">
+    <div class="about-hero-bg">
+      <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=2400&q=85" alt="Aspirational Indian Coastal &amp; Himalayan Foothills Scenery" />
+    </div>
+    <div class="about-hero-overlay"></div>
+    <div class="container">
+      <div class="about-hero-content">
+        <span class="font-mono-eyebrow dark">PropNexus Overview</span>
+        <h1 class="about-hero-headline">Crafting Clarity in Every Address.</h1>
+        <p class="about-hero-subhead">
+          Our success stems from a team of dedicated real estate professionals devoted to redefining property discovery in India. With expertise and technology, we connect buyers, sellers, and renters to opportunities that go beyond a transaction — creating lasting value and unmatched clarity in every deal.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp-Style Chat Bubble -->
+  <a href="../contact.html" class="floating-chat-bubble" id="chatWidget" aria-label="Chat with PropNexus Concierge">
+    <span class="pulse-dot"></span>
+    <span>Hi! 👋 Inquire Now</span>
+  </a>
+
+  <!-- ========================================================
+       SECTION 2: INTRO + STATS (Scroll-Reveal Headline)
+       ======================================================== -->
+  <section class="intro-stats-section" id="intro-stats">
+    <div class="container">
+      <div class="intro-stats-grid">
+        <!-- Left Column: Scroll-Scrub Reveal Headline + Stats -->
+        <div>
+          <span class="font-mono-eyebrow">01 / Our Trajectory</span>
+          <div class="scrub-headline-wrap" id="scrubHeading">
+            <span class="scrub-token">Redefining</span>
+            <span class="scrub-token">Property,</span>
+            <span class="scrub-token">One</span>
+            <span class="scrub-token">Address</span>
+            <span class="scrub-token">at</span>
+            <span class="scrub-token">a</span>
+            <span class="scrub-token">Time.</span>
+          </div>
+
+          <div class="stats-trio" id="statsRow">
+            <div class="stat-trio-item">
+              <div class="stat-val" data-target="4200" data-suffix="+">0</div>
+              <div class="stat-desc">Properties Listed</div>
+            </div>
+            <div class="stat-trio-item">
+              <div class="stat-val" data-target="11" data-suffix=" Yrs">0</div>
+              <div class="stat-desc">Combined Team Experience</div>
+            </div>
+            <div class="stat-trio-item">
+              <div class="stat-val" data-target="98" data-suffix="%">0</div>
+              <div class="stat-desc">Client Satisfaction</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Description Copy + Render Image -->
+        <div class="intro-right-col">
+          <div class="intro-body-copy">
+            <p>
+              PropNexus is a technology-driven real estate platform delivering verified listings and expert guidance across India's fastest-growing property markets, from Chandigarh and Gurugram to Mumbai and Bengaluru.
+            </p>
+            <p>
+              Our platform combines direct intelligence matching, immersive spatial previews, and frictionless digital closing to give buyers and sellers unprecedented clarity in every transaction.
+            </p>
+          </div>
+          <div class="intro-render-frame">
+            <img src="../assets/images/luxury-estate.jpg" alt="PropNexus Architectural Landmark Rendering" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SECTION 3: THE PRINCIPLES BEHIND EVERYTHING WE BUILD
+       ======================================================== -->
+  <section class="principles-section" id="principles">
+    <div class="container">
+      <div class="principles-header">
+        <span class="font-mono-eyebrow">02 / Foundational Values</span>
+        <h2 class="display-serif-italic two-tone-heading" style="font-size: clamp(2.2rem, 3.8vw, 3.4rem);">
+          The Principles Behind Everything We Build
+        </h2>
+      </div>
+
+      <div class="principles-cards-grid">
+        <!-- Principle Card 01 -->
+        <article class="principle-card">
+          <div class="principle-num">01</div>
+          <h3 class="principle-title">Verified Listings, Zero Guesswork</h3>
+          <p class="principle-text">
+            Every property on PropNexus is agent-verified and legally screened before it reaches you — no fake listings, no wasted site visits.
+          </p>
+        </article>
+
+        <!-- Principle Card 02 -->
+        <article class="principle-card">
+          <div class="principle-num">02</div>
+          <h3 class="principle-title">Technology-Led Transparency</h3>
+          <p class="principle-text">
+            We combine direct-intelligence matching and immersive spatial previews so buyers and sellers see the full picture before they commit.
+          </p>
+        </article>
+
+        <!-- Principle Card 03 -->
+        <article class="principle-card">
+          <div class="principle-num">03</div>
+          <h3 class="principle-title">Relationships Beyond the Transaction</h3>
+          <p class="principle-text">
+            We build long-term relationships with clients, offering continued advisory on mortgages, property management, and legal documentation well after the deal closes.
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <!-- Full-width Photo Strip positioned clearly beneath the cards without overlapping -->
+    <div class="principles-photo-strip">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=85" alt="PropNexus Architectural Landmark Development" />
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SECTION 4: FULL-BLEED CTA BAND
+       ======================================================== -->
+  <section class="fullbleed-cta-band" id="lifestyle-cta">
+    <div class="cta-band-bg">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=2400&q=85" alt="Indian Property Development Skyline Sunset" />
+    </div>
+    <div class="cta-band-overlay"></div>
+    <div class="container">
+      <div class="cta-band-content">
+        <span class="font-mono-eyebrow dark">03 / Modern India</span>
+        <blockquote class="cta-band-quote">
+          "A country of growing cities, rising skylines, and evolving lifestyles. Our markets embrace the pace of modern India, crafting opportunities where architecture, investment, and everyday life move forward together."
+        </blockquote>
+        <a href="../contact.html" class="pill-btn pill-btn-outline-white">Learn More →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SECTION 5: OUR LATEST DEVELOPMENTS
+       ======================================================== -->
+  <section class="developments-section" id="developments">
+    <div class="container">
+      <div class="developments-header">
+        <span class="font-mono-eyebrow">04 / Featured Portfolio</span>
+        <h2 class="display-serif-italic two-tone-heading" style="font-size: clamp(2.2rem, 3.8vw, 3.4rem);">
+          Our Latest Developments
+        </h2>
+        <p class="developments-subtext">
+          Explore our newest residential and commercial listings across India's leading property markets, crafted to deliver long-term value and exceptional living.
+        </p>
+      </div>
+
+      <div class="developments-grid">
+        <!-- Card 1: Sector 17, Chandigarh -->
+        <article class="dev-card">
+          <div class="dev-card-media">
+            <span class="dev-tag-badge">Residential · Trophy Penthouse</span>
+            <img src="../assets/images/sector-17.jpg" alt="Aurelia Penthouse Collection Sector 17 Chandigarh" />
+          </div>
+          <div class="dev-card-body">
+            <h3 class="dev-card-title">Aurelia Penthouse Collection</h3>
+            <p class="dev-card-desc">Full-floor glass pavilions with panoramic views, private terraces, and direct elevator access in the heart of Chandigarh.</p>
+            <div class="dev-card-footer">
+              <span>Sector 17, Chandigarh</span>
+              <strong style="color: var(--color-brass);">₹14.5 Cr</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: DLF Phase 5, Gurugram -->
+        <article class="dev-card">
+          <div class="dev-card-media">
+            <span class="dev-tag-badge">Commercial · Prime Flagship</span>
+            <img src="../assets/images/dlf-phase-5.jpg" alt="Nexus Horizon Tower DLF Phase 5 Gurugram" />
+          </div>
+          <div class="dev-card-body">
+            <h3 class="dev-card-title">Nexus Horizon Tower</h3>
+            <p class="dev-card-desc">LEED Platinum-certified executive commercial spaces tailored for tech enterprises, family offices, and fintech headquarters.</p>
+            <div class="dev-card-footer">
+              <span>DLF Phase 5, Gurugram</span>
+              <strong style="color: var(--color-brass);">₹28.0 Cr</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Bandra West, Mumbai -->
+        <article class="dev-card">
+          <div class="dev-card-media">
+            <span class="dev-tag-badge">Residential · Seafront Penthouse</span>
+            <img src="../assets/images/bandra-west.png" alt="One Marina Seafront Residences Bandra West Mumbai" />
+          </div>
+          <div class="dev-card-body">
+            <h3 class="dev-card-title">One Marina Seafront Mansions</h3>
+            <p class="dev-card-desc">Unobstructed Bandra-Worli coastal skyline panoramas, private infinity pools, and discrete concierge staging.</p>
+            <div class="dev-card-footer">
+              <span>Bandra West, Mumbai</span>
+              <strong style="color: var(--color-brass);">₹36.0 Cr</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="developments-cta-row">
+        <a href="../buy.html" class="pill-btn pill-btn-black">Explore Residential Properties →</a>
+        <a href="../buy.html?type=commercial" class="pill-btn pill-btn-outline">Explore Commercial Properties →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SECTION 6: LEADING WITH EXPERTISE & VISION (Team Section)
+       ======================================================== -->
+  <section class="team-section" id="leadership">
+    <div class="container">
+      <div class="team-grid">
+        <!-- Left Column -->
+        <div class="team-left-col">
+          <span class="font-mono-eyebrow">05 / Executive Leadership</span>
+          <h2 class="display-serif-italic two-tone-heading" style="margin-bottom: 0.5rem; font-size: clamp(2.2rem, 3.6vw, 3.2rem);">
+            Leading with Expertise &amp; Vision
+          </h2>
+          <div class="diamond-divider">◆</div>
+          <p>
+            At the core of our success is a team of dedicated real estate professionals committed to redefining property discovery. With expertise and passion, we build a platform that goes beyond listings, delivering trust and clarity at every step.
+          </p>
+          <a href="../contact.html" class="pill-btn pill-btn-black">Learn More →</a>
+        </div>
+
+        <!-- Right Column: 3 Team Member Cards -->
+        <div class="team-cards-row">
+          <!-- Member 1 -->
+          <div class="team-member-card">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80" alt="Rohan Malhotra" />
+            <div class="team-member-overlay">
+              <h3 class="team-member-name">Rohan Malhotra</h3>
+              <p class="team-member-title">Managing Director, North India</p>
+            </div>
+          </div>
+
+          <!-- Member 2 -->
+          <div class="team-member-card">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Ananya Kapoor" />
+            <div class="team-member-overlay">
+              <h3 class="team-member-name">Ananya Kapoor</h3>
+              <p class="team-member-title">Managing Director, West India</p>
+            </div>
+          </div>
+
+          <!-- Member 3 -->
+          <div class="team-member-card">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80" alt="Sameer Iyer" />
+            <div class="team-member-overlay">
+              <h3 class="team-member-name">Sameer Iyer</h3>
+              <p class="team-member-title">Managing Director, South India</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SECTION 7: AI GEOSPATIAL REGIONAL INTELLIGENCE MAP
+       ======================================================== -->
+  <section class="regional-map-section" id="regional-map">
+    <div class="container">
+      <div class="regional-map-grid">
+        <!-- Left Column: Copy & AI Location Terminal Cards -->
+        <div>
+          <div class="ai-tag-header">
+            <span class="ai-live-beacon"></span>
+            <span>AI Geospatial Telemetry &bull; Active Market GIS</span>
+          </div>
+
+          <h2 class="display-serif-italic two-tone-heading" style="font-size: clamp(2.2rem, 3.8vw, 3.2rem); color: #ffffff; line-height: 1.12;">
+            Precision Spatial Intelligence Across India's Prime Corridors
+          </h2>
+          
+          <p class="map-intro-text">
+            PropNexus integrates multi-spectral spatial modeling and algorithmic yield indexing to track real-time capital velocity, micro-market infrastructure appreciation, and verified luxury inventory across India's highest-performing corridors.
+          </p>
+
+          <!-- 6 Precise AI Micro-Market Telemetry Cards -->
+          <ul class="map-cities-list" id="ai-location-cards">
+            <!-- 1. Chandigarh Core -->
+            <li class="map-city-item" data-node="chd" onmouseenter="highlightMapNode('chd')" onmouseleave="unhighlightMapNode('chd')">
+              <div class="card-top-hud">
+                <span class="node-code">NODE: CHD-01 &bull; HQ</span>
+                <span class="node-ai-score">AI YIELD 98.6</span>
+              </div>
+              <div class="card-city-title">
+                <span>Chandigarh Core</span>
+                <span style="font-size: 0.8rem; color: #dfb75c;">⌖</span>
+              </div>
+              <div class="card-sub-corridor">Sector 17 Commercial &amp; Sector 8 Luxury Estates</div>
+              <div class="card-gps-row">
+                <span class="card-gps-coords">30.7333° N, 76.7794° E</span>
+                <span class="card-vector-badge">+14.2% YoY</span>
+              </div>
+            </li>
+
+            <!-- 2. Gurugram Cyber Corridor -->
+            <li class="map-city-item" data-node="ggm" onmouseenter="highlightMapNode('ggm')" onmouseleave="unhighlightMapNode('ggm')">
+              <div class="card-top-hud">
+                <span class="node-code">NODE: GGM-02 &bull; NCR</span>
+                <span class="node-ai-score">AI DEMAND 99.4</span>
+              </div>
+              <div class="card-city-title">
+                <span>Gurugram Cyber Belt</span>
+                <span style="font-size: 0.8rem; color: #dfb75c;">⌖</span>
+              </div>
+              <div class="card-sub-corridor">DLF Phase 5, Golf Course Rd &amp; CyberCity</div>
+              <div class="card-gps-row">
+                <span class="card-gps-coords">28.4595° N, 77.0266° E</span>
+                <span class="card-vector-badge">High Velocity</span>
+              </div>
+            </li>
+
+            <!-- 3. Mohali Aerocity -->
+            <li class="map-city-item" data-node="mohali" onmouseenter="highlightMapNode('mohali')" onmouseleave="unhighlightMapNode('mohali')">
+              <div class="card-top-hud">
+                <span class="node-code">NODE: MOH-05 &bull; TRICITY</span>
+                <span class="node-ai-score">AI GROWTH 96.8</span>
+              </div>
+              <div class="card-city-title">
+                <span>Mohali Aerocity Corridor</span>
+                <span style="font-size: 0.8rem; color: #dfb75c;">⌖</span>
+              </div>
+              <div class="card-sub-corridor">Aerocity International &amp; IT City Sector 66</div>
+              <div class="card-gps-row">
+                <span class="card-gps-coords">30.6425° N, 76.7179° E</span>
+                <span class="card-vector-badge">+15.8% YoY</span>
+              </div>
+            </li>
+
+            <!-- 4. Panchkula Foothills -->
+            <li class="map-city-item" data-node="pkl" onmouseenter="highlightMapNode('pkl')" onmouseleave="unhighlightMapNode('pkl')">
+              <div class="card-top-hud">
+                <span class="node-code">NODE: PKL-06 &bull; RIDGE</span>
+                <span class="node-ai-score">ECO-INDEX 97.5</span>
+              </div>
+              <div class="card-city-title">
+                <span>Panchkula Lake Vista</span>
+                <span style="font-size: 0.8rem; color: #dfb75c;">⌖</span>
+              </div>
+              <div class="card-sub-corridor">Sushant Lake Vista &amp; Morni Foothills Ridge</div>
+              <div class="card-gps-row">
+                <span class="card-gps-coords">30.6942° N, 76.8606° E</span>
+                <span class="card-vector-badge">HNW Reserve</span>
+              </div>
+            </li>
+
+            <!-- 5. Mumbai Coastline -->
+            <li class="map-city-item" data-node="mum" onmouseenter="highlightMapNode('mum')" onmouseleave="unhighlightMapNode('mum')">
+              <div class="card-top-hud">
+                <span class="node-code">NODE: MUM-03 &bull; WEST</span>
+                <span class="node-ai-score">LIQUIDITY #1</span>
+              </div>
+              <div class="card-city-title">
+                <span>Mumbai Coastal Enclave</span>
+                <span style="font-size: 0.8rem; color: #dfb75c;">⌖</span>
+              </div>
+              <div class="card-sub-corridor">Bandra West, Worli Sea Face &amp; BKC</div>
+              <div class="card-gps-row">
+                <span class="card-gps-coords">19.0760° N, 72.8777° E</span>
+                <span class="card-vector-badge">Ultra-Prime</span>
+              </div>
+            </li>
+
+            <!-- 6. Bengaluru Tech Corridor -->
+            <li class="map-city-item" data-node="blr" onmouseenter="highlightMapNode('blr')" onmouseleave="unhighlightMapNode('blr')">
+              <div class="card-top-hud">
+                <span class="node-code">NODE: BLR-04 &bull; SOUTH</span>
+                <span class="node-ai-score">TECH-INDEX 98.9</span>
+              </div>
+              <div class="card-city-title">
+                <span>Bengaluru Silicon Belt</span>
+                <span style="font-size: 0.8rem; color: #dfb75c;">⌖</span>
+              </div>
+              <div class="card-sub-corridor">Whitefield Tech Parks &amp; Indiranagar</div>
+              <div class="card-gps-row">
+                <span class="card-gps-coords">12.9716° N, 77.5946° E</span>
+                <span class="card-vector-badge">+16.4% YoY</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Column: Ultra-Realistic AI Geospatial Map of India -->
+        <div class="map-visual-frame">
+          <!-- Top Telemetry HUD -->
+          <div class="map-top-hud">
+            <strong>PROPNEXUS // NEURAL SPATIAL ENGINE v5.4</strong>
+            <span><span>●</span> LIVE TELEMETRY: 6 HIGH-YIELD NODES MONITORED</span>
+            <span>MULTI-SPECTRAL GIS RESOLUTION: 0.25m²</span>
+          </div>
+
+          <!-- Bottom Telemetry HUD -->
+          <div class="map-bottom-hud">
+            <span style="color:#00ffaa;">● ONLINE</span>
+            <span>AI VALUATION CONFIDENCE: 99.6%</span>
+            <span>DATUM: WGS-84</span>
+          </div>
+
+          <svg class="map-svg-canvas" viewBox="0 0 620 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Spatial Coordinate Grid Pattern -->
+              <pattern id="aiSpatialGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+                <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="0.75" />
+                <circle cx="0" cy="0" r="1" fill="rgba(169, 129, 47, 0.25)" />
+              </pattern>
+
+              <!-- Radar Sweep Conic Gradient -->
+              <radialGradient id="radarCenterGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(0, 255, 170, 0.15)" />
+                <stop offset="60%" stop-color="rgba(169, 129, 47, 0.05)" />
+                <stop offset="100%" stop-color="transparent" />
+              </radialGradient>
+
+              <!-- Linear Gradient for Radar Beam -->
+              <linearGradient id="radarBeamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(0, 255, 170, 0.25)" />
+                <stop offset="40%" stop-color="rgba(169, 129, 47, 0.08)" />
+                <stop offset="100%" stop-color="transparent" />
+              </linearGradient>
+
+              <!-- Glow Filter for Neural Nodes -->
+              <filter id="aiGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Background Spatial Grid -->
+            <rect width="100%" height="100%" fill="url(#aiSpatialGrid)" />
+
+            <!-- Geographic Coordinate Lat/Long Scale Ticks -->
+            <g opacity="0.45" font-family="'IBM Plex Mono', monospace" font-size="7.5" fill="#dfb75c">
+              <text x="14" y="110">34°N</text>
+              <line x1="42" y1="107" x2="590" y2="107" stroke="rgba(255,255,255,0.04)" stroke-width="0.75" stroke-dasharray="2 6" />
+              
+              <text x="14" y="220">28°N [DELHI-NCR]</text>
+              <line x1="42" y1="217" x2="590" y2="217" stroke="rgba(255,255,255,0.04)" stroke-width="0.75" stroke-dasharray="2 6" />
+              
+              <text x="14" y="380">19°N [MUMBAI]</text>
+              <line x1="42" y1="377" x2="590" y2="377" stroke="rgba(255,255,255,0.04)" stroke-width="0.75" stroke-dasharray="2 6" />
+              
+              <text x="14" y="520">13°N [BENGALURU]</text>
+              <line x1="42" y1="517" x2="590" y2="517" stroke="rgba(255,255,255,0.04)" stroke-width="0.75" stroke-dasharray="2 6" />
+
+              <text x="175" y="665">72°E</text>
+              <text x="285" y="665">77°E [CENTRAL CORRIDOR]</text>
+              <text x="440" y="665">88°E</text>
+            </g>
+
+            <!-- Concentric Lidar Range Contours -->
+            <circle cx="295" cy="340" r="280" stroke="rgba(169, 129, 47, 0.12)" stroke-width="1" stroke-dasharray="3 5" />
+            <circle cx="295" cy="340" r="190" stroke="rgba(0, 255, 170, 0.08)" stroke-width="1" stroke-dasharray="4 6" />
+            <circle cx="295" cy="340" r="100" stroke="rgba(169, 129, 47, 0.15)" stroke-width="1" stroke-dasharray="2 4" />
+
+            <!-- Rotating AI Radar Beam -->
+            <g class="radar-sweep-group">
+              <path d="M 295 340 L 490 145 A 280 280 0 0 0 295 60 Z" fill="url(#radarBeamGrad)" />
+              <line x1="295" y1="340" x2="490" y2="145" stroke="rgba(0, 255, 170, 0.5)" stroke-width="1.2" />
+            </g>
+
+            <!-- Holographic Compass HUD (Top Right) -->
+            <g transform="translate(510, 75) scale(0.6)">
+              <circle cx="0" cy="0" r="50" stroke="rgba(223, 183, 92, 0.5)" stroke-width="1" stroke-dasharray="3 3" />
+              <circle cx="0" cy="0" r="38" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1" />
+              <line x1="0" y1="-56" x2="0" y2="56" stroke="rgba(223, 183, 92, 0.4)" stroke-width="1" />
+              <line x1="-56" y1="0" x2="56" y2="0" stroke="rgba(223, 183, 92, 0.4)" stroke-width="1" />
+              <polygon points="0,-48 7,-10 0,0 -7,-10" fill="#dfb75c" />
+              <polygon points="0,48 7,10 0,0 -7,10" fill="rgba(255,255,255,0.3)" />
+              <text x="0" y="-58" fill="#dfb75c" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="700" text-anchor="middle">N 00°</text>
+              <text x="64" y="4" fill="rgba(255,255,255,0.4)" font-family="'IBM Plex Mono', monospace" font-size="10">E 90°</text>
+            </g>
+
+            <!-- ================= REALISTIC GEOGRAPHIC INDIA VECTOR MAP ================= -->
+            <!-- Realistic High-Precision India Mainland Boundary -->
+            <path d="
+              M 270,55 
+              C 285,42 305,44 318,58 
+              C 328,69 324,84 336,96 
+              C 348,108 368,118 376,132 
+              C 384,146 376,160 392,174 
+              C 408,188 428,190 442,202 
+              C 456,214 472,222 488,218 
+              C 506,212 528,220 538,236 
+              C 546,248 534,264 518,268 
+              C 502,272 478,262 462,272 
+              C 448,280 438,300 428,315 
+              C 416,334 408,356 398,375 
+              C 384,402 374,435 360,468 
+              C 346,502 332,538 312,572 
+              C 298,598 286,622 280,632 
+              C 274,622 262,592 250,562 
+              C 236,524 222,482 216,442 
+              C 210,404 198,368 194,338 
+              C 190,308 162,304 148,290 
+              C 134,276 138,252 156,242 
+              C 174,232 208,242 222,228 
+              C 236,214 242,185 248,155 
+              C 254,125 258,85 270,55 Z" 
+              fill="rgba(169, 129, 47, 0.04)" 
+              stroke="#dfb75c" 
+              stroke-width="1.8" 
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              filter="url(#aiGlow)"
+            />
+
+            <!-- Topographic Inner Radar Shorelines -->
+            <path d="
+              M 273,68 C 285,58 300,60 310,72 C 318,82 316,94 326,104 C 336,114 354,122 360,134 
+              C 368,146 360,158 374,170 C 388,182 406,184 418,194 C 430,204 444,212 458,208 
+              C 472,204 490,210 498,224 C 504,234 494,248 480,252 C 466,256 446,248 434,256 
+              C 422,264 414,280 406,294 C 396,310 388,330 380,346 C 368,370 358,400 346,430 
+              C 334,460 322,492 306,522 C 294,545 284,566 280,574 C 276,566 266,540 256,514 
+              C 244,480 232,442 226,408 C 220,374 210,342 206,316 C 202,290 178,286 166,274 
+              C 154,262 158,242 172,234 C 186,226 216,234 228,222 C 240,210 246,184 252,158 
+              C 258,132 262,96 273,68 Z" 
+              fill="rgba(0, 255, 170, 0.018)" 
+              stroke="rgba(0, 255, 170, 0.35)" 
+              stroke-width="1" 
+              stroke-dasharray="4 4"
+            />
+
+            <!-- Island Satellite GIS Tracking Points -->
+            <!-- Lakshadweep Telemetry Node -->
+            <g transform="translate(195, 545)">
+              <circle cx="0" cy="0" r="3" fill="#dfb75c" />
+              <circle cx="0" cy="0" r="8" stroke="rgba(223, 183, 92, 0.4)" stroke-width="0.75" stroke-dasharray="2 2" />
+              <text x="10" y="3" fill="rgba(255,255,255,0.4)" font-family="'IBM Plex Mono', monospace" font-size="7">LAKSHADWEEP [SAT-01]</text>
+            </g>
+            <!-- Andaman Telemetry Node -->
+            <g transform="translate(485, 490)">
+              <circle cx="0" cy="0" r="3" fill="#dfb75c" />
+              <circle cx="0" cy="0" r="8" stroke="rgba(223, 183, 92, 0.4)" stroke-width="0.75" stroke-dasharray="2 2" />
+              <text x="10" y="3" fill="rgba(255,255,255,0.4)" font-family="'IBM Plex Mono', monospace" font-size="7">ANDAMAN SEA [SAT-02]</text>
+            </g>
+
+            <!-- ================= ANIMATED NEURAL DATA TRANSMISSION VECTORS ================= -->
+            <!-- Vector 1: Chandigarh HQ <-> Gurugram NCR -->
+            <path d="M 275 135 L 285 210" stroke="#00ffaa" stroke-width="1.8" class="neural-data-stream" />
+            <!-- Vector 2: Gurugram NCR <-> Mumbai Coastline -->
+            <path d="M 285 210 Q 240 290 205 375" stroke="#dfb75c" stroke-width="1.5" class="neural-data-stream" />
+            <!-- Vector 3: Mumbai Coastline <-> Bengaluru Silicon Valley -->
+            <path d="M 205 375 Q 225 450 270 515" stroke="#00ffaa" stroke-width="1.5" class="neural-data-stream" />
+            <!-- Vector 4: Bengaluru <-> Chandigarh HQ Direct High-Speed Neural Pipeline -->
+            <path d="M 270 515 Q 330 320 275 135" stroke="rgba(223, 183, 92, 0.4)" stroke-width="1" stroke-dasharray="2 4" />
+            <!-- Vector 5: Chandigarh <-> Mohali & Panchkula Micro-mesh -->
+            <line x1="275" y1="135" x2="258" y2="148" stroke="#00ffaa" stroke-width="1" stroke-dasharray="2 2" />
+            <line x1="275" y1="135" x2="295" y2="142" stroke="#00ffaa" stroke-width="1" stroke-dasharray="2 2" />
+
+            <!-- ================= INTERACTIVE AI GEOSPATIAL NODES ================= -->
+
+            <!-- 1. CHANDIGARH (HQ NODE) -->
+            <g class="map-pin-node" id="map-node-chd" transform="translate(275, 135)" onclick="selectLocationCard('chd')">
+              <!-- Concentric Radar Pulsing Rings -->
+              <circle cx="0" cy="0" r="18" class="map-pulse-ring" fill="none" stroke="#dfb75c" stroke-width="1.5" />
+              <circle cx="0" cy="0" r="9" fill="rgba(223, 183, 92, 0.25)" />
+              <circle cx="0" cy="0" r="5" class="pin-core" fill="#dfb75c" filter="url(#aiGlow)" />
+              <circle cx="0" cy="0" r="2" fill="#ffffff" />
+              
+              <!-- Data Bubble HUD -->
+              <g class="node-data-bubble" transform="translate(18, -12)">
+                <rect x="0" y="0" width="135" height="34" rx="6" fill="rgba(12, 14, 18, 0.9)" stroke="#dfb75c" stroke-width="1" />
+                <text x="8" y="13" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700">Chandigarh (HQ)</text>
+                <text x="8" y="26" fill="#00ffaa" font-family="'IBM Plex Mono', monospace" font-size="7.5" font-weight="600">30.73°N &bull; +14.2% YIELD</text>
+              </g>
+            </g>
+
+            <!-- 2. MOHALI (TRICITY WEST) -->
+            <g class="map-pin-node" id="map-node-mohali" transform="translate(258, 148)" onclick="selectLocationCard('mohali')">
+              <circle cx="0" cy="0" r="10" class="map-pulse-ring" fill="none" stroke="#00ffaa" stroke-width="1" />
+              <circle cx="0" cy="0" r="4" class="pin-core" fill="#00ffaa" />
+              <circle cx="0" cy="0" r="1.5" fill="#ffffff" />
+              <g class="node-data-bubble" transform="translate(-115, 6)">
+                <rect x="0" y="0" width="105" height="26" rx="4" fill="rgba(12, 14, 18, 0.9)" stroke="rgba(0, 255, 170, 0.4)" stroke-width="0.8" />
+                <text x="6" y="11" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="600">Mohali Aerocity</text>
+                <text x="6" y="20" fill="rgba(246, 242, 234, 0.6)" font-family="'IBM Plex Mono', monospace" font-size="6.5">IT City &bull; Sec 66</text>
+              </g>
+            </g>
+
+            <!-- 3. PANCHKULA (TRICITY EAST) -->
+            <g class="map-pin-node" id="map-node-pkl" transform="translate(295, 142)" onclick="selectLocationCard('pkl')">
+              <circle cx="0" cy="0" r="10" class="map-pulse-ring" fill="none" stroke="#00ffaa" stroke-width="1" />
+              <circle cx="0" cy="0" r="4" class="pin-core" fill="#00ffaa" />
+              <circle cx="0" cy="0" r="1.5" fill="#ffffff" />
+              <g class="node-data-bubble" transform="translate(14, 6)">
+                <rect x="0" y="0" width="100" height="26" rx="4" fill="rgba(12, 14, 18, 0.9)" stroke="rgba(0, 255, 170, 0.4)" stroke-width="0.8" />
+                <text x="6" y="11" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="600">Panchkula Vista</text>
+                <text x="6" y="20" fill="rgba(246, 242, 234, 0.6)" font-family="'IBM Plex Mono', monospace" font-size="6.5">Lake Vista Ridge</text>
+              </g>
+            </g>
+
+            <!-- 4. GURUGRAM / DELHI NCR -->
+            <g class="map-pin-node" id="map-node-ggm" transform="translate(285, 210)" onclick="selectLocationCard('ggm')">
+              <circle cx="0" cy="0" r="16" class="map-pulse-ring" fill="none" stroke="#dfb75c" stroke-width="1.2" />
+              <circle cx="0" cy="0" r="8" fill="rgba(223, 183, 92, 0.25)" />
+              <circle cx="0" cy="0" r="4.5" class="pin-core" fill="#dfb75c" filter="url(#aiGlow)" />
+              <circle cx="0" cy="0" r="1.8" fill="#ffffff" />
+              
+              <g class="node-data-bubble" transform="translate(18, -10)">
+                <rect x="0" y="0" width="145" height="34" rx="6" fill="rgba(12, 14, 18, 0.9)" stroke="#dfb75c" stroke-width="1" />
+                <text x="8" y="13" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700">Gurugram Cyber Belt</text>
+                <text x="8" y="26" fill="#00ffaa" font-family="'IBM Plex Mono', monospace" font-size="7.5" font-weight="600">DLF PH-5 &bull; 99.4 DEMAND</text>
+              </g>
+            </g>
+
+            <!-- 5. MUMBAI (WEST FINANCIAL HUB) -->
+            <g class="map-pin-node" id="map-node-mum" transform="translate(205, 375)" onclick="selectLocationCard('mum')">
+              <circle cx="0" cy="0" r="16" class="map-pulse-ring" fill="none" stroke="#dfb75c" stroke-width="1.2" />
+              <circle cx="0" cy="0" r="8" fill="rgba(223, 183, 92, 0.25)" />
+              <circle cx="0" cy="0" r="4.5" class="pin-core" fill="#dfb75c" filter="url(#aiGlow)" />
+              <circle cx="0" cy="0" r="1.8" fill="#ffffff" />
+              
+              <g class="node-data-bubble" transform="translate(-160, -10)">
+                <rect x="0" y="0" width="148" height="34" rx="6" fill="rgba(12, 14, 18, 0.9)" stroke="#dfb75c" stroke-width="1" />
+                <text x="8" y="13" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700">Mumbai Coastline</text>
+                <text x="8" y="26" fill="#00ffaa" font-family="'IBM Plex Mono', monospace" font-size="7.5" font-weight="600">BANDRA &bull; WORLI &bull; #1 LIQ</text>
+              </g>
+            </g>
+
+            <!-- 6. BENGALURU (SOUTH TECH HUB) -->
+            <g class="map-pin-node" id="map-node-blr" transform="translate(270, 515)" onclick="selectLocationCard('blr')">
+              <circle cx="0" cy="0" r="16" class="map-pulse-ring" fill="none" stroke="#dfb75c" stroke-width="1.2" />
+              <circle cx="0" cy="0" r="8" fill="rgba(223, 183, 92, 0.25)" />
+              <circle cx="0" cy="0" r="4.5" class="pin-core" fill="#dfb75c" filter="url(#aiGlow)" />
+              <circle cx="0" cy="0" r="1.8" fill="#ffffff" />
+              
+              <g class="node-data-bubble" transform="translate(18, -10)">
+                <rect x="0" y="0" width="148" height="34" rx="6" fill="rgba(12, 14, 18, 0.9)" stroke="#dfb75c" stroke-width="1" />
+                <text x="8" y="13" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700">Bengaluru Silicon Belt</text>
+                <text x="8" y="26" fill="#00ffaa" font-family="'IBM Plex Mono', monospace" font-size="7.5" font-weight="600">WHITEFIELD &bull; +16.4% YoY</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive JavaScript for Node <-> Card Synced Highlighting -->
+  <script>
+    function highlightMapNode(nodeKey) {
+      const nodeEl = document.getElementById('map-node-' + nodeKey);
+      if (nodeEl) nodeEl.classList.add('is-active');
+      const cardEl = document.querySelector(`.map-city-item[data-node="${nodeKey}"]`);
+      if (cardEl) cardEl.classList.add('active-hover');
+    }
+
+    function unhighlightMapNode(nodeKey) {
+      const nodeEl = document.getElementById('map-node-' + nodeKey);
+      if (nodeEl) nodeEl.classList.remove('is-active');
+      const cardEl = document.querySelector(`.map-city-item[data-node="${nodeKey}"]`);
+      if (cardEl) cardEl.classList.remove('active-hover');
+    }
+
+    function selectLocationCard(nodeKey) {
+      document.querySelectorAll('.map-city-item').forEach(c => c.classList.remove('active-hover'));
+      document.querySelectorAll('.map-pin-node').forEach(n => n.classList.remove('is-active'));
+      highlightMapNode(nodeKey);
+    }
+  </script>
+
+  <!-- ========================================================
+       SECTION 8: LIFESTYLE / MARKET FILMSTRIP
+       ======================================================== -->
+  <section class="filmstrip-section" id="filmstrip">
+    <div class="container">
+      <div class="filmstrip-header">
+        <div>
+          <span class="font-mono-eyebrow">07 / Market Life &amp; Enclaves</span>
+          <h2 class="display-serif-italic two-tone-heading" style="font-size: clamp(2.2rem, 3.8vw, 3.4rem);">
+            Spaces Defined by Living
+          </h2>
+        </div>
+        <a href="../buy.html" class="pill-btn pill-btn-outline">Explore All Enclaves →</a>
+      </div>
+
+      <div class="filmstrip-row">
+        <!-- Tile 1: Sector 17 -->
+        <div class="filmstrip-tile">
+          <div class="filmstrip-img-wrap">
+            <img src="../assets/images/sector-17.jpg" alt="Sector 17 Plaza Chandigarh" />
+          </div>
+          <div class="filmstrip-label">SECTOR 17</div>
+          <div class="filmstrip-desc">Chandigarh's commercial heart &amp; civic architecture.</div>
+        </div>
+
+        <!-- Tile 2: DLF Phase 5 -->
+        <div class="filmstrip-tile">
+          <div class="filmstrip-img-wrap">
+            <img src="../assets/images/dlf-phase-5.jpg" alt="DLF Cyber City &amp; Phase 5 Gurugram" />
+          </div>
+          <div class="filmstrip-label">DLF PHASE 5</div>
+          <div class="filmstrip-desc">Gurugram's premium high-rise skyline corridor.</div>
+        </div>
+
+        <!-- Tile 3: Whitefield -->
+        <div class="filmstrip-tile">
+          <div class="filmstrip-img-wrap">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Whitefield Bengaluru" />
+          </div>
+          <div class="filmstrip-label">WHITEFIELD</div>
+          <div class="filmstrip-desc">Bengaluru's tech innovation hub and modern villas.</div>
+        </div>
+
+        <!-- Tile 4: Bandra West -->
+        <div class="filmstrip-tile">
+          <div class="filmstrip-img-wrap">
+            <img src="../assets/images/bandra-west.png" alt="Bandra West &amp; Sea Link Mumbai" />
+          </div>
+          <div class="filmstrip-label">BANDRA WEST</div>
+          <div class="filmstrip-desc">Mumbai's coastal charm, heritage mews, and sea views.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SECTION 9: SHARED FOOTER
+       ======================================================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container-wide">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>PROPNEXUS<span style="color: var(--color-brass);">.</span></h3>
+          <p>
+            India's foremost technology-driven real estate platform for verified luxury residences, commercial flagships, and discreet private transactions.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Discovery</h4>
+          <ul>
+            <li><a href="../buy.html">Buy Properties</a></li>
+            <li><a href="../sell.html">Sell With Us</a></li>
+            <li><a href="../rent.html">Rent Luxury Homes</a></li>
+            <li><a href="../blog.html">Market Insights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Regions</h4>
+          <ul>
+            <li><a href="../buy.html?region=chandigarh">Chandigarh</a></li>
+            <li><a href="../buy.html?region=gurugram">Gurugram</a></li>
+            <li><a href="../buy.html?region=mumbai">Mumbai</a></li>
+            <li><a href="../buy.html?region=bengaluru">Bengaluru</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <p style="font-size: 0.92rem; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 1rem;">
+            Sector 17 City Centre,<br />
+            Chandigarh, Union Territory, 160017
+          </p>
+          <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-brass-light);">
+            contact@propnexus.in<br />
+            +91 172 400 9000
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-wordmark-wrap">
+        <div class="footer-oversized-wordmark">PROPNEXUS</div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 PropNexus India Pvt. Ltd. All rights reserved.</div>
+        <div>Crafting Clarity in Every Address.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sign In Modal -->
+  <div class="modal-overlay" id="signInModal" onclick="handleSignInBackdropClick(event)">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="closeSignInModal()">&times;</button>
+      <span class="font-mono-eyebrow">Private Client Portal</span>
+      <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 1.5rem;">Sign In</h3>
+      <form onsubmit="handleSignInSubmit(event)">
+        <div class="modal-form-group"><label class="modal-form-label">Email</label><input type="email" class="modal-input" required /></div>
+        <div class="modal-form-group"><label class="modal-form-label">Password</label><input type="password" class="modal-input" required /></div>
+        <button type="submit" class="pill-btn pill-btn-black" style="width:100%; margin-top:1rem;">Sign In →</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-notification" id="toastNotification"><span id="toastMessage">Application submitted</span></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      
+      // Lenis Smooth Scroll
+      if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
+        const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(ScrollTrigger);
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        }
+      }
+
+      // Sticky Header
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('siteHeader');
+        if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+        updateScrubProgress();
+      }, { passive: true });
+
+      // Scroll Reveal for Headline Tokens (Scroll-Scrub Reveal)
+      function updateScrubProgress() {
+        const scrubSection = document.getElementById('intro-stats');
+        const tokens = document.querySelectorAll('.scrub-token');
+        if (!scrubSection || tokens.length === 0) return;
+        const rect = scrubSection.getBoundingClientRect();
+        const triggerPoint = window.innerHeight * 0.8;
+        const scrollDistance = window.innerHeight * 0.5;
+        const progress = Math.min(Math.max((triggerPoint - rect.top) / scrollDistance, 0), 1);
+        const activeCount = Math.floor(progress * tokens.length);
+        tokens.forEach((t, i) => t.classList.toggle('active', i <= activeCount));
+      }
+      updateScrubProgress();
+
+      // Stats Count-Up Animation
+      let statsAnimated = false;
+      function animateStatsOnScroll() {
+        if (statsAnimated) return;
+        const statsEl = document.getElementById('statsRow');
+        if (!statsEl) return;
+        const rect = statsEl.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.88) {
+          statsAnimated = true;
+          document.querySelectorAll('.stat-val').forEach(stat => {
+            const target = parseInt(stat.getAttribute('data-target'), 10);
+            const suffix = stat.getAttribute('data-suffix') || '';
+            const duration = 2000;
+            const startTime = performance.now();
+
+            function updateCounter(now) {
+              const elapsed = now - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+              const current = Math.floor(eased * target);
+              stat.textContent = `${current.toLocaleString('en-IN')}${suffix}`;
+              if (progress < 1) requestAnimationFrame(updateCounter);
+              else stat.textContent = `${target.toLocaleString('en-IN')}${suffix}`;
+            }
+            requestAnimationFrame(updateCounter);
+          });
+        }
+      }
+      window.addEventListener('scroll', animateStatsOnScroll, { passive: true });
+      animateStatsOnScroll();
+
+      // GSAP Animations (respecting reduced motion)
+      if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
+        gsap.fromTo('.principle-card', 
+          { y: 40, opacity: 0 }, 
+          { y: 0, opacity: 1, duration: 0.8, stagger: 0.15, scrollTrigger: { trigger: '.principles-cards-grid', start: 'top 85%' } }
+        );
+        gsap.fromTo('.dev-card', 
+          { y: 40, opacity: 0 }, 
+          { y: 0, opacity: 1, duration: 0.8, stagger: 0.15, scrollTrigger: { trigger: '.developments-grid', start: 'top 85%' } }
+        );
+        gsap.fromTo('.team-member-card', 
+          { y: 35, opacity: 0 }, 
+          { y: 0, opacity: 1, duration: 0.8, stagger: 0.12, scrollTrigger: { trigger: '.team-cards-row', start: 'top 85%' } }
+        );
+      }
+    });
+
+    // Modal Handlers
+    function openSignInModal() { document.getElementById('signInModal').classList.add('open'); }
+    function closeSignInModal() { document.getElementById('signInModal').classList.remove('open'); }
+    function handleSignInBackdropClick(e) { if (e.target.id === 'signInModal') closeSignInModal(); }
+    function handleSignInSubmit(e) { e.preventDefault(); closeSignInModal(); showToast('Signed in successfully!'); }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+  </script>
+</body>
+</html>

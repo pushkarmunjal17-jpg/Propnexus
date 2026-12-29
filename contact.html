@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Private Client Concierge — PropNexus India</title>
+  <meta name="description" content="Connect with the PropNexus Private Client Desk in Chandigarh, Gurugram, Mumbai, or Bengaluru for confidential property acquisitions, valuations, and leasing." />
+  <link rel="canonical" href="https://propnexus.in/contact.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://propnexus.in/contact.html" />
+  <meta property="og:title" content="Contact Private Client Concierge — PropNexus India" />
+  <meta property="og:description" content="Direct private advisory for India's finest trophy residences and luxury portfolios." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="PropNexus" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP 3.12, ScrollTrigger, & Lenis Smooth Inertia Scrolling -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js"></script>
+
+  <!-- Google Sheets Lead Collector -->
+  <script src="assets/js/sheet-lead-collector.js"></script>
+
+  <style>
+    /* Lenis Smooth Scroll */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    :root {
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+
+      --color-bone: #f7f6f2;
+      --color-bone-dark: #eeebe3;
+      --color-ink-900: #0d0f12;
+      --color-ink-800: #16181d;
+      --color-ink-700: #232730;
+      --color-ink-600: #424754;
+      --color-ink-400: #7b8190;
+      --color-ink-300: #a5abb8;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --hairline-light: rgba(13, 15, 18, 0.12);
+      --hairline-dark: rgba(255, 255, 255, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; background-color: var(--color-bone); color: var(--color-ink-900); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { overflow-x: hidden; min-height: 100vh; line-height: 1.6; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; outline: none; }
+    input, select, textarea { font-family: inherit; outline: none; }
+
+    .container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 2rem; }
+    .container-wide { width: 100%; max-width: 1520px; margin: 0 auto; padding: 0 2rem; }
+
+    .font-mono-eyebrow { font-family: var(--font-mono); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; color: var(--color-ink-400); display: inline-block; margin-bottom: 1.25rem; }
+    .font-mono-eyebrow.dark { color: rgba(255, 255, 255, 0.65); }
+
+    .two-tone-heading { font-family: var(--font-serif); font-size: clamp(2.4rem, 4.5vw, 4.2rem); line-height: 1.08; letter-spacing: -0.025em; }
+    .two-tone-heading .solid { color: var(--color-ink-900); font-weight: 500; }
+    .two-tone-heading .muted { color: var(--color-ink-400); font-style: italic; font-weight: 300; }
+
+    .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.85rem 1.85rem; border-radius: 9999px; font-size: 0.92rem; font-weight: 600; transition: transform 300ms var(--ease-out-expo), background-color 250ms ease, box-shadow 300ms ease; will-change: transform; }
+    .pill-btn-black { background-color: var(--color-ink-900); color: #ffffff; box-shadow: 0 4px 16px rgba(13, 15, 18, 0.18); }
+    .pill-btn-black:hover { background-color: #2a2e38; transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 28px rgba(13, 15, 18, 0.28); }
+    .pill-btn-white { background-color: #ffffff; color: var(--color-ink-900); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12); }
+    .pill-btn-white:hover { background-color: var(--color-bone); transform: translateY(-2px) scale(1.02); }
+
+    /* Sticky Nav */
+    .site-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 1.2rem 0; transition: all 350ms var(--ease-out-expo); animation: headerSlideDown 0.8s var(--ease-out-expo) forwards; background: linear-gradient(180deg, rgba(11, 12, 14, 0.7) 0%, rgba(11, 12, 14, 0.25) 75%, transparent 100%); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    @keyframes headerSlideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .site-header.scrolled { background: rgba(247, 246, 242, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--hairline-light); padding: 0.85rem 0; box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .brand-logo { font-family: var(--font-sans); font-style: normal; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.04em; color: #ffffff; display: inline-flex; align-items: center; gap: 2px; transition: color 250ms ease; }
+    .brand-logo .dot { width: 5px; height: 5px; border-radius: 50%; background-color: #ffffff; display: inline-block; margin-top: 0.15rem; transition: background 250ms ease; }
+    .site-header.scrolled .brand-logo { color: var(--color-ink-900); }
+    .site-header.scrolled .brand-logo .dot { background-color: var(--color-ink-900); }
+    .nav-menu { display: flex; align-items: center; gap: 2.25rem; list-style: none; }
+    .nav-item a { font-size: 0.95rem; font-weight: 600; color: rgba(255, 255, 255, 0.92); position: relative; padding: 0.25rem 0; transition: color 200ms ease; text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
+    .nav-item a:hover, .nav-item.active a { color: #ffffff; }
+    .nav-item.active a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background-color: #ffffff; box-shadow: 0 0 6px rgba(255,255,255,0.5); }
+    .site-header.scrolled .nav-item a { color: var(--color-ink-700); font-weight: 500; text-shadow: none; }
+    .site-header.scrolled .nav-item a:hover, .site-header.scrolled .nav-item.active a { color: var(--color-ink-900); font-weight: 600; }
+    .site-header.scrolled .nav-item.active a::after { background-color: var(--color-ink-900); box-shadow: none; }
+    .site-header .nav-actions .pill-btn-black { background-color: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(8px); transition: all 250ms ease; }
+    .site-header .nav-actions .pill-btn-black:hover { background-color: #ffffff; color: var(--color-ink-900); }
+    .site-header.scrolled .nav-actions .pill-btn-black { background-color: var(--color-ink-900); color: #ffffff; border: 1px solid transparent; }
+    .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; padding: 0.5rem; }
+    .mobile-menu-btn span { display: block; width: 22px; height: 2px; background-color: #ffffff; transition: all 250ms ease; }
+    .site-header.scrolled .mobile-menu-btn span { background-color: var(--color-ink-900); }
+
+    /* Sub-Hero (40vh) */
+    .subhero-section { position: relative; width: 100%; height: 40vh; min-height: 340px; display: flex; align-items: center; justify-content: center; text-align: center; color: #ffffff; background-color: #0b0c0e; overflow: hidden; padding-top: 5rem; }
+    .subhero-media { position: absolute; inset: 0; z-index: 1; }
+    .subhero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; filter: brightness(0.72); transform: scale(1.08); animation: subheroZoom 2.8s var(--ease-out-expo) forwards; will-change: transform; }
+    @keyframes subheroZoom { from { transform: scale(1.12); filter: brightness(0.5); } to { transform: scale(1.0); filter: brightness(0.72); } }
+    .subhero-overlay { position: absolute; inset: 0; z-index: 2; background: radial-gradient(circle at 50% 45%, rgba(13,15,18,0.4) 0%, rgba(13,15,18,0.75) 75%, rgba(13,15,18,0.96) 100%); }
+    .subhero-content { position: relative; z-index: 3; max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Two-Column Contact Section */
+    .contact-section { padding: 7.5rem 0 9rem; background-color: var(--color-bone); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5.5rem; align-items: flex-start; }
+
+    /* Left Column: Contact Info Cards */
+    .contact-info-list { display: flex; flex-direction: column; gap: 2.25rem; margin-bottom: 3.5rem; }
+    .contact-info-item { display: flex; gap: 1.25rem; align-items: flex-start; }
+    .icon-circle { width: 50px; height: 50px; border-radius: 50%; background: #ffffff; border: 1px solid var(--hairline-light); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+    .info-label { font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-ink-400); margin-bottom: 0.25rem; }
+    .info-value { font-size: 1.15rem; font-weight: 600; color: var(--color-ink-900); line-height: 1.45; }
+
+    .map-card-placeholder { background: #ffffff; border-radius: 18px; border: 1px solid var(--hairline-light); overflow: hidden; padding: 1.75rem; box-shadow: 0 10px 30px rgba(13,15,18,0.04); }
+    .satellite-cities-badges { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
+    .city-badge { font-family: var(--font-mono); font-size: 0.75rem; background: var(--color-bone-dark); padding: 0.35rem 0.75rem; border-radius: 9999px; }
+
+    /* Right Column: Contact Form */
+    .contact-form-card { background: #ffffff; border-radius: 24px; padding: 3rem; border: 1px solid var(--hairline-light); box-shadow: 0 20px 50px rgba(13,15,18,0.06); }
+    .contact-form-group { margin-bottom: 1.5rem; }
+    .contact-label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.45rem; color: var(--color-ink-700); }
+    .contact-input { width: 100%; padding: 0.95rem 1.25rem; border-radius: 8px; border: 1px solid var(--hairline-light); background: var(--color-bone); font-size: 0.95rem; font-weight: 500; transition: all 200ms ease; }
+    .contact-input:focus { background: #ffffff; border-color: var(--color-ink-900); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .contact-select { width: 100%; padding: 0.95rem 1.25rem; border-radius: 8px; border: 1px solid var(--hairline-light); background: var(--color-bone); font-size: 0.95rem; font-weight: 500; cursor: pointer; }
+
+    /* Footer & Modals */
+    .site-footer { background-color: var(--color-ink-900); color: #ffffff; padding: 7rem 0 3rem; }
+    .footer-grid-top { display: grid; grid-template-columns: 1.6fr 1.1fr 1.1fr; gap: 4rem; margin-bottom: 6rem; }
+    .footer-brand h2 { font-family: var(--font-serif); font-style: italic; font-size: 2.2rem; margin-bottom: 1.25rem; }
+    .footer-col h4 { font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(255,255,255,0.45); margin-bottom: 1.75rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+    .footer-links a { color: rgba(255,255,255,0.8); font-size: 0.95rem; }
+    .footer-wordmark-wrap { border-top: 1px solid var(--hairline-dark); border-bottom: 1px solid var(--hairline-dark); padding: 4rem 0; text-align: center; margin-bottom: 3rem; }
+    .footer-oversized-wordmark { font-family: var(--font-serif); font-size: clamp(3.5rem, 12.5vw, 12rem); font-weight: 700; color: rgba(255,255,255,0.12); text-transform: uppercase; user-select: none; }
+    .footer-bottom { display: flex; justify-content: space-between; color: rgba(255,255,255,0.45); font-size: 0.85rem; flex-wrap: wrap; gap: 1rem; }
+
+    .toast-notification { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--color-ink-900); color: #ffffff; padding: 0.85rem 1.75rem; border-radius: 9999px; font-size: 0.92rem; z-index: 130; opacity: 0; transition: all 400ms var(--ease-out-expo); }
+    .toast-notification.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (max-width: 1024px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+      .footer-grid-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-menu { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .contact-form-card { padding: 1.85rem; }
+      .footer-grid-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. STICKY NAV -->
+  <header id="siteHeader" class="site-header">
+    <div class="container-wide">
+      <div class="nav-inner">
+        <a href="index.html" class="brand-logo" aria-label="PropNexus Home">PropNexus<span class="dot"></span></a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-menu">
+            <li class="nav-item"><a href="index.html">Home</a></li>
+            <li class="nav-item"><a href="buy.html">Buy</a></li>
+            <li class="nav-item"><a href="sell.html">Sell</a></li>
+            <li class="nav-item"><a href="rent.html">Rent</a></li>
+            <li class="nav-item"><a href="search.html">Search Map</a></li>
+            <li class="nav-item"><a href="about.html">About &amp; Agents</a></li>
+            <li class="nav-item"><a href="blog.html">Blog</a></li>
+            <li class="nav-item"><a href="brochure.html">Brochure</a></li>
+            <li class="nav-item active"><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <a href="tel:+911724567890" class="pill-btn pill-btn-black">+91 172 456 7890</a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. SUB-HERO (40vh) -->
+  <section class="subhero-section">
+    <div class="subhero-media">
+      <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=2200&q=85" alt="PropNexus Private Concierge Desk" />
+    </div>
+    <div class="subhero-overlay"></div>
+    <div class="container">
+      <div class="subhero-content">
+        <h1 class="two-tone-heading" style="color: #ffffff;">
+          <span style="font-weight: 500;">Let's Find</span> <span style="color: rgba(255,255,255,0.45); font-style: italic;">What's Next.</span>
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TWO-COLUMN CONTACT SECTION -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Left Column: Contact Details & Map Card -->
+        <div>
+          <span class="font-mono-eyebrow">Direct Contact</span>
+          <h2 class="two-tone-heading" style="margin-bottom: 2.5rem;">
+            <span class="solid">Private Advisory.</span> <span class="muted">National Footprint.</span>
+          </h2>
+
+          <div class="contact-info-list">
+            <!-- Address Row -->
+            <div class="contact-info-item">
+              <div class="icon-circle">📍</div>
+              <div>
+                <div class="info-label">Head Office</div>
+                <div class="info-value">SCO 45, Sector 17, Chandigarh, India 160017</div>
+              </div>
+            </div>
+
+            <!-- Phone Row -->
+            <div class="contact-info-item">
+              <div class="icon-circle">📞</div>
+              <div>
+                <div class="info-label">Private Client Telephone</div>
+                <div class="info-value"><a href="tel:+911724567890">+91 172 456 7890</a></div>
+              </div>
+            </div>
+
+            <!-- Email Row -->
+            <div class="contact-info-item">
+              <div class="icon-circle">✉️</div>
+              <div>
+                <div class="info-label">Confidential Inquiries</div>
+                <div class="info-value"><a href="mailto:hello@propnexus.in">hello@propnexus.in</a></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Satellite Enclaves Map Card -->
+          <div class="map-card-placeholder">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <h4 style="font-family: var(--font-serif); font-size: 1.25rem;">Advisory Coverage</h4>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #16a34a;">● Live Operations</span>
+            </div>
+            <p style="font-size: 0.92rem; color: var(--color-ink-600); line-height: 1.6;">
+              Headquartered in Chandigarh with dedicated private showing desks and escrow partners across India's key wealth corridors.
+            </p>
+            <div class="satellite-cities-badges">
+              <span class="city-badge">Sector 17, Chandigarh</span>
+              <span class="city-badge">DLF Phase 5, Gurugram</span>
+              <span class="city-badge">Bandra West, Mumbai</span>
+              <span class="city-badge">Indiranagar, Bengaluru</span>
+              <span class="city-badge">Panchkula Lake Vista</span>
+              <span class="city-badge">North Goa Estates</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Contact Form -->
+        <div class="contact-form-card">
+          <span class="font-mono-eyebrow" style="margin-bottom: 0.5rem;">Confidential Form</span>
+          <h3 style="font-family: var(--font-serif); font-size: 1.95rem; margin-bottom: 0.5rem;">Start the Conversation</h3>
+          <p style="font-size: 0.95rem; color: var(--color-ink-400); margin-bottom: 2rem;">Every communication is protected under strict private client non-disclosure.</p>
+
+          <form onsubmit="handleContactSubmit(event)">
+            <div class="contact-form-group">
+              <label class="contact-label" for="contactName">Full Name</label>
+              <input type="text" class="contact-input" id="contactName" placeholder="e.g. Vikramaditya Singhania" required />
+            </div>
+
+            <div class="contact-form-group">
+              <label class="contact-label" for="contactIntent">Primary Requirement</label>
+              <select class="contact-select" id="contactIntent" required>
+                <option value="buy">Acquire / Buy Luxury Residence (₹15+ Cr)</option>
+                <option value="sell">Sell / List Trophy Property (Confidential Audit)</option>
+                <option value="rent">Lease / Luxury Rental (₹2.5+ L/mo)</option>
+                <option value="advisory">Family Office Real Estate Wealth Structuring</option>
+                <option value="careers">Advisory Partnership / Careers</option>
+              </select>
+            </div>
+
+            <div class="contact-form-group">
+              <label class="contact-label" for="contactEmail">Email Address</label>
+              <input type="email" class="contact-input" id="contactEmail" placeholder="name@domain.com" required />
+            </div>
+
+            <div class="contact-form-group">
+              <label class="contact-label" for="contactPhone">Mobile / Phone Number</label>
+              <input type="tel" class="contact-input" id="contactPhone" placeholder="+91 98765 43210" required />
+            </div>
+
+            <div class="contact-form-group">
+              <label class="contact-label" for="contactMessage">Message / Specific Target Locations</label>
+              <textarea class="contact-input" id="contactMessage" placeholder="Describe your property specifications, timeline, or preferred neighborhoods..." style="height: 110px; resize: none;" required></textarea>
+            </div>
+
+            <button type="submit" class="pill-btn pill-btn-black" style="width: 100%; padding: 1rem; font-size: 0.95rem;">
+              Send Confidential Inquiry →
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FOOTER -->
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-grid-top">
+        <div class="footer-brand"><h2>PropNexus<span style="color:#ffffff;">.</span></h2><p>India's foremost private real estate advisory and concierge network.</p></div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#portfolio">All Residences</a></li>
+            <li><a href="buy.html">Buy Properties</a></li>
+            <li><a href="sell.html">Sell Your Property</a></li>
+            <li><a href="rent.html">Rent Luxury Homes</a></li>
+            <li><a href="search.html">Interactive Map Search</a></li>
+            <li><a href="about.html">About &amp; Advisors</a></li>
+            <li><a href="blog.html">Blog &amp; Reports</a></li>
+            <li><a href="brochure.html" style="color: #ffffff; font-weight: 600;">Download Brochure</a></li>
+            <li><a href="contact.html">Contact Advisory</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Head Office</h4>
+          <ul class="footer-links">
+            <li>SCO 45, Sector 17, Chandigarh, India 160017</li>
+            <li><a href="tel:+911724567890">+91 172 456 7890</a></li>
+            <li><a href="mailto:hello@propnexus.in">hello@propnexus.in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-wordmark-wrap"><div class="footer-oversized-wordmark">PROPNEXUS</div></div>
+      <div class="footer-bottom"><div>&copy; 2026 PropNexus India Pvt. Ltd. All rights reserved. RERA Registered: PBRERA-SAS80-PR0942.</div></div>
+    </div>
+  </footer>
+
+  <div class="toast-notification" id="toastNotification"><span id="toastMessage">Inquiry submitted</span></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
+        const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(ScrollTrigger);
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('siteHeader');
+        if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+      }, { passive: true });
+    });
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value;
+      const intent = document.getElementById('contactIntent') ? document.getElementById('contactIntent').value : '';
+      const email = document.getElementById('contactEmail').value;
+      const phone = document.getElementById('contactPhone').value;
+      const message = document.getElementById('contactMessage').value;
+
+      if (typeof sendLeadToGoogleSheets === 'function') {
+        sendLeadToGoogleSheets({
+          fullName: name,
+          intent: intent,
+          email: email,
+          mobile: phone,
+          message: message
+        }, 'Contact Inquiry');
+      }
+
+      showToast(`Thank you, ${name}! Your inquiry has been routed to our senior partner.`);
+      e.target.reset();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+  </script>
+</body>
+</html>

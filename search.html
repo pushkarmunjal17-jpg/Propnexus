@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!--
+    =============================================================================
+    PROPNEXUS — SEARCH PROPERTIES (MAP + INDIA-LOCALIZED LISTINGS)
+    Map Engine: Leaflet.js with OpenStreetMap CartoDB Positron / Voyage Tiles (Default, Free, No API Key Required)
+    Google Maps Swap Note:
+      To switch to Google Maps JavaScript API, replace Leaflet script/css with:
+      <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initGoogleMap" async defer></script>
+      and activate the isolated `initGoogleMap()` function provided in the script block below.
+    =============================================================================
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Luxury Properties &amp; Estates Map — PropNexus India</title>
+  <meta name="description" content="Explore India's premier luxury residences on an interactive map. Filter penthouses, villas, and architectural estates in Chandigarh, Gurugram, Mumbai, Bengaluru, and Panchkula." />
+  <link rel="canonical" href="https://propnexus.in/search.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://propnexus.in/search.html" />
+  <meta property="og:title" content="Search Luxury Properties &amp; Estates Map — PropNexus India" />
+  <meta property="og:description" content="Interactive split-view map and curated listings of luxury properties across India's top wealth corridors." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="PropNexus" />
+
+  <!-- Structured Data: RealEstateListing JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "PropNexus Indian Luxury Real Estate Search Listings",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "SingleFamilyResidence",
+          "name": "The Glass Horizon Penthouse",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Flat 12B, SCO 45, Sector 17",
+            "addressLocality": "Chandigarh",
+            "addressRegion": "Chandigarh",
+            "postalCode": "160017",
+            "addressCountry": "IN"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "286000000",
+            "priceCurrency": "INR"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "SingleFamilyResidence",
+          "name": "The Aspen Ridge Sanctuary",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Villa 4, DLF Phase 5, Golf Course Extension",
+            "addressLocality": "Gurugram",
+            "addressRegion": "Haryana",
+            "postalCode": "122009",
+            "addressCountry": "IN"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "455000000",
+            "priceCurrency": "INR"
+          }
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Fraunces, Plus Jakarta Sans, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet CSS & JS for Interactive Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- GSAP & Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js"></script>
+
+  <style>
+    /* Lenis Smooth Scroll */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+    :root {
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+
+      --color-bone: #F6F2EA;
+      --color-bone-dark: #eee8dc;
+      --color-ink-900: #14120F;
+      --color-ink-800: #1d1a16;
+      --color-ink-700: #2c2824;
+      --color-ink-600: #4a453e;
+      --color-ink-400: #7b756d;
+      --color-ink-300: #a9a399;
+      --color-brass: #A9812F;
+      --color-rust: #8C3F27;
+      --color-slate: #565A63;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --hairline-light: rgba(20, 18, 15, 0.12);
+      --hairline-dark: rgba(255, 255, 255, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; background-color: var(--color-bone); color: var(--color-ink-900); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { overflow-x: hidden; min-height: 100vh; line-height: 1.5; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; outline: none; }
+    input, select { font-family: inherit; outline: none; }
+
+    .container-wide { width: 100%; max-width: 1680px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Pill Buttons */
+    .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.6rem; border-radius: 9999px; font-size: 0.88rem; font-weight: 600; transition: transform 250ms var(--ease-out-expo), background-color 200ms ease, box-shadow 250ms ease; }
+    .pill-btn-black { background-color: var(--color-ink-900); color: #ffffff; box-shadow: 0 4px 14px rgba(20, 18, 15, 0.2); }
+    .pill-btn-black:hover { background-color: #2c2824; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(20, 18, 15, 0.28); }
+    .pill-btn-outline { border: 1px solid var(--hairline-light); color: var(--color-ink-900); background-color: transparent; }
+    .pill-btn-outline:hover { background-color: var(--color-ink-900); color: #ffffff; transform: translateY(-2px); }
+
+    /* Sticky Nav Header */
+    .site-header { position: sticky; top: 0; left: 0; width: 100%; z-index: 1000; background-color: rgba(246, 242, 234, 0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--hairline-light); padding: 0.85rem 0; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .brand-logo { font-family: var(--font-sans); font-style: normal; font-weight: 800; font-size: 1.55rem; letter-spacing: -0.04em; color: var(--color-ink-900); display: inline-flex; align-items: center; gap: 2px; }
+    .brand-logo .dot { width: 5px; height: 5px; border-radius: 50%; background-color: var(--color-ink-900); display: inline-block; margin-top: 0.15rem; }
+    .nav-menu { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-item a { font-size: 0.95rem; font-weight: 600; color: var(--color-ink-800); position: relative; padding: 0.25rem 0; transition: color 200ms ease; }
+    .nav-item a:hover, .nav-item.active a { color: var(--color-ink-900); font-weight: 700; }
+    .nav-item.active a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background-color: var(--color-ink-900); }
+
+    /* Filter Bar */
+    .search-filter-bar { background: #ffffff; border-bottom: 1px solid var(--hairline-light); padding: 0.85rem 0; z-index: 900; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+    .filter-controls-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .filter-inputs-group { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; flex-grow: 1; }
+
+    /* Search input with clear button */
+    .search-input-wrap { position: relative; min-width: 240px; }
+    .search-input-wrap input { width: 100%; padding: 0.65rem 2.2rem 0.65rem 1rem; border-radius: 9999px; border: 1px solid var(--hairline-light); background: var(--color-bone); font-size: 0.88rem; font-weight: 500; }
+    .search-input-wrap input:focus { border-color: var(--color-ink-900); background: #ffffff; }
+    .search-clear-btn { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); font-size: 0.85rem; color: var(--color-ink-400); cursor: pointer; display: none; }
+    .search-clear-btn.visible { display: block; }
+
+    /* Filter Select Dropdowns */
+    .filter-select { padding: 0.65rem 1.1rem; border-radius: 9999px; border: 1px solid var(--hairline-light); background: var(--color-bone); font-size: 0.85rem; font-weight: 500; color: var(--color-ink-700); cursor: pointer; transition: border-color 200ms ease; }
+    .filter-select:hover, .filter-select:focus { border-color: var(--color-ink-900); background: #ffffff; }
+
+    /* Toggle Sale / Rent / Lease */
+    .mode-toggle-group { display: inline-flex; background: var(--color-bone); border-radius: 9999px; padding: 3px; border: 1px solid var(--hairline-light); }
+    .mode-btn { padding: 0.5rem 1rem; border-radius: 9999px; font-size: 0.82rem; font-weight: 600; color: var(--color-ink-600); transition: all 200ms ease; }
+    .mode-btn.active { background: var(--color-ink-900); color: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+
+    /* Map / List View Toggle on Mobile/Desktop */
+    .view-toggle-group { display: inline-flex; background: var(--color-bone); border-radius: 9999px; padding: 3px; border: 1px solid var(--hairline-light); }
+    .view-toggle-btn { padding: 0.5rem 1.1rem; border-radius: 9999px; font-size: 0.82rem; font-weight: 600; color: var(--color-ink-600); display: flex; align-items: center; gap: 0.35rem; transition: all 200ms ease; }
+    .view-toggle-btn.active { background: var(--color-ink-900); color: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+
+    /* Active Filter Chips & Sort Bar */
+    .chips-sort-bar { padding: 0.75rem 0; background: var(--color-bone-dark); border-bottom: 1px solid var(--hairline-light); }
+    .chips-sort-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .active-chips-list { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-chip { display: inline-flex; align-items: center; gap: 0.45rem; background: #ffffff; border: 1px solid var(--hairline-light); padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 600; color: var(--color-ink-700); }
+    .filter-chip button { font-size: 0.85rem; color: var(--color-ink-400); margin-left: 2px; }
+    .clear-all-chip { background: var(--color-ink-900); color: #ffffff; border-color: var(--color-ink-900); cursor: pointer; }
+    .sort-count-group { display: flex; align-items: center; gap: 1.25rem; }
+    .results-count-text { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--color-ink-900); text-transform: uppercase; letter-spacing: 0.05em; }
+    .sort-select { padding: 0.45rem 0.85rem; border-radius: 9999px; border: 1px solid var(--hairline-light); background: #ffffff; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+
+    /* Split-View Layout Container */
+    .split-search-container { display: grid; grid-template-columns: 46% 54%; height: calc(100vh - 138px); overflow: hidden; background: var(--color-bone); }
+
+    /* Mode 1: Split Map (Default) */
+    .split-search-container.mode-split { display: grid; grid-template-columns: 46% 54%; height: calc(100vh - 138px); }
+    .split-search-container.mode-split .map-panel { display: block; width: 100%; height: 100%; }
+    .split-search-container.mode-split .results-panel { display: block; height: 100%; overflow-y: auto; padding: 1.5rem 1.75rem 5rem; }
+    .split-search-container.mode-split .listings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+
+    /* Mode 2: List Only (Full Width Grid) */
+    .split-search-container.mode-list { display: block; height: calc(100vh - 138px); overflow-y: auto; }
+    .split-search-container.mode-list .map-panel { display: none !important; }
+    .split-search-container.mode-list .results-panel { display: block; width: 100%; max-width: 1540px; margin: 0 auto; height: auto; padding: 2.25rem 2rem 6rem; overflow-y: visible; }
+    .split-search-container.mode-list .listings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+    /* Mode 3: Map Only (Full Viewport Map) */
+    .split-search-container.mode-map { display: block; height: calc(100vh - 138px); overflow: hidden; }
+    .split-search-container.mode-map .map-panel { display: block; width: 100%; height: 100%; }
+    .split-search-container.mode-map .results-panel { display: none !important; }
+
+    /* Left Map Panel */
+    .map-panel { position: relative; width: 100%; height: 100%; border-right: 1px solid var(--hairline-light); background: #e5e3df; z-index: 10; }
+    #leafletMap { width: 100%; height: 100%; z-index: 1; }
+
+    /* Custom Brass Map Pin */
+    .custom-brass-pin { display: flex; align-items: center; justify-content: center; background: var(--color-ink-900); color: #ffffff; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 9999px; border: 2px solid var(--color-brass); box-shadow: 0 4px 14px rgba(0,0,0,0.35); cursor: pointer; white-space: nowrap; transition: transform 200ms ease, background-color 200ms ease; }
+    .custom-brass-pin:hover, .custom-brass-pin.active { background: var(--color-brass); color: #ffffff; transform: scale(1.15) translateY(-3px); border-color: var(--color-ink-900); z-index: 999 !important; }
+
+    /* Map Popup Styling */
+    .leaflet-popup-content-wrapper { border-radius: 14px; padding: 0; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,0.25); }
+    .leaflet-popup-content { margin: 0; line-height: 1.4; width: 220px !important; }
+    .map-popup-card { padding: 0.85rem; }
+    .map-popup-thumb { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; }
+    .map-popup-price { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; color: var(--color-ink-900); }
+    .map-popup-title { font-family: var(--font-serif); font-size: 0.95rem; font-weight: 600; margin: 0.2rem 0; }
+    .map-popup-addr { font-size: 0.75rem; color: var(--color-ink-400); }
+
+    /* Right Results Panel */
+    .results-panel { height: 100%; overflow-y: auto; padding: 1.5rem 1.75rem 4rem; background: var(--color-bone); }
+    .listings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
+
+    /* Property Card Layout */
+    .property-card { background: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid var(--hairline-light); box-shadow: 0 6px 20px rgba(20, 18, 15, 0.04); display: flex; flex-direction: column; transition: transform 350ms var(--ease-out-expo), box-shadow 350ms ease, border-color 250ms ease; cursor: pointer; position: relative; }
+    .property-card:hover, .property-card.highlighted { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(20, 18, 15, 0.12); border-color: var(--color-brass); }
+    .card-media-wrap { position: relative; width: 100%; height: 210px; overflow: hidden; background: var(--color-ink-800); }
+    .card-media-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out-expo); }
+    .property-card:hover .card-media-wrap img { transform: scale(1.06); }
+
+    /* Card Badges and Action Icons */
+    .card-status-badge { position: absolute; top: 0.85rem; left: 0.85rem; background: rgba(20, 18, 15, 0.85); backdrop-filter: blur(8px); color: #ffffff; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 9999px; }
+    .card-actions-row { position: absolute; top: 0.85rem; right: 0.85rem; display: flex; gap: 0.4rem; z-index: 5; }
+    .card-icon-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: background-color 200ms ease, transform 200ms ease; }
+    .card-icon-btn:hover { transform: scale(1.1); background: #ffffff; }
+    .card-icon-btn.saved { background: var(--color-ink-900); color: #ffffff; }
+
+    /* Card Details Body */
+    .card-body { padding: 1.25rem; display: flex; flex-direction: column; flex-grow: 1; }
+    .card-price { font-family: var(--font-mono); font-size: 1.2rem; font-weight: 700; color: var(--color-ink-900); margin-bottom: 0.25rem; }
+    .card-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; line-height: 1.25; margin-bottom: 0.4rem; }
+    .card-specs-row { font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-ink-600); margin-bottom: 0.65rem; display: flex; gap: 0.75rem; border-bottom: 1px solid var(--hairline-light); padding-bottom: 0.65rem; }
+    .card-address { font-size: 0.82rem; color: var(--color-ink-400); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Pagination */
+    .pagination-row { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 2rem; }
+    .page-num-btn { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 600; border: 1px solid var(--hairline-light); background: #ffffff; color: var(--color-ink-700); transition: all 200ms ease; }
+    .page-num-btn.active, .page-num-btn:hover { background: var(--color-ink-900); color: #ffffff; border-color: var(--color-ink-900); }
+    .page-ellipsis { padding: 0 0.4rem; color: var(--color-ink-400); }
+
+    /* Toast Notification */
+    .toast-notification { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--color-ink-900); color: #ffffff; padding: 0.85rem 1.75rem; border-radius: 9999px; font-size: 0.92rem; z-index: 2000; opacity: 0; transition: all 400ms var(--ease-out-expo); pointer-events: none; }
+    .toast-notification.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* Floating Scratchpad Dock */
+    .scratchpad-floating-dock { position: fixed; bottom: 2rem; right: 2rem; z-index: 1500; display: flex; align-items: center; gap: 0.75rem; background: var(--color-ink-900); color: #ffffff; padding: 0.65rem 1.25rem; border-radius: 9999px; box-shadow: 0 16px 40px rgba(0,0,0,0.3); cursor: pointer; }
+    .dock-badge { background: #ffffff; color: var(--color-ink-900); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 9999px; }
+
+    /* Responsive Behaviors */
+    @media (max-width: 1024px) {
+      .split-search-container { grid-template-columns: 42% 58%; }
+      .listings-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .split-search-container { display: block; height: auto; }
+      .map-panel { height: 55vh; display: none; }
+      .map-panel.mobile-visible { display: block; }
+      .results-panel { height: auto; display: block; padding: 1.5rem 1rem; }
+      .results-panel.mobile-hidden { display: none; }
+      .nav-menu { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. STICKY NAV -->
+  <header id="siteHeader" class="site-header">
+    <div class="container-wide">
+      <div class="nav-inner">
+        <a href="index.html" class="brand-logo" aria-label="PropNexus Home">PropNexus<span class="dot"></span></a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-menu">
+            <li class="nav-item"><a href="index.html">Home</a></li>
+            <li class="nav-item"><a href="buy.html">Buy</a></li>
+            <li class="nav-item"><a href="sell.html">Sell</a></li>
+            <li class="nav-item"><a href="rent.html">Rent</a></li>
+            <li class="nav-item active"><a href="search.html">Search Map</a></li>
+            <li class="nav-item"><a href="about.html">About &amp; Agents</a></li>
+            <li class="nav-item"><a href="blog.html">Blog</a></li>
+            <li class="nav-item"><a href="brochure.html">Brochure</a></li>
+            <li class="nav-item"><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <a href="contact.html" class="pill-btn pill-btn-black">Inquire Desk</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. FILTER BAR (LOCALITY SEARCH + DROPDOWNS + SALE/RENT TOGGLE + MAP/LIST TOGGLE) -->
+  <div class="search-filter-bar">
+    <div class="container-wide">
+      <div class="filter-controls-row">
+        <div class="filter-inputs-group">
+          <!-- Locality Text Search Input -->
+          <div class="search-input-wrap">
+            <input type="text" id="searchInput" placeholder="Search Locality, Sector or Landmark..." oninput="handleSearchInput(this.value)" />
+            <span class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()">✕</span>
+          </div>
+
+          <!-- Locality Dropdown -->
+          <select class="filter-select" id="localityFilter" onchange="applyAllFilters()">
+            <option value="all">All Localities</option>
+            <option value="Sector 17, Chandigarh">Sector 17, Chandigarh</option>
+            <option value="DLF Phase 5, Gurugram">DLF Phase 5, Gurugram</option>
+            <option value="Golf Course Road, Gurugram">Golf Course Road, Gurugram</option>
+            <option value="Bandra West, Mumbai">Bandra West, Mumbai</option>
+            <option value="Whitefield, Bengaluru">Whitefield, Bengaluru</option>
+            <option value="Indiranagar, Bengaluru">Indiranagar, Bengaluru</option>
+            <option value="Sushant Lake Vista, Panchkula">Sushant Lake Vista, Panchkula</option>
+            <option value="Assagao, North Goa">Assagao, North Goa</option>
+          </select>
+
+          <!-- For Sale / For Rent / For Lease Toggle -->
+          <div class="mode-toggle-group">
+            <button class="mode-btn active" data-mode="all" onclick="setListingMode('all', this)">All</button>
+            <button class="mode-btn" data-mode="sale" onclick="setListingMode('sale', this)">For Sale</button>
+            <button class="mode-btn" data-mode="rent" onclick="setListingMode('rent', this)">For Rent</button>
+          </div>
+
+          <!-- Price Range (Indian Brackets) -->
+          <select class="filter-select" id="priceFilter" onchange="applyAllFilters()">
+            <option value="all">Price Range (All)</option>
+            <option value="under1cr">Under ₹1.00 Cr</option>
+            <option value="1to5cr">₹1.00 Cr — ₹5.00 Cr</option>
+            <option value="5to20cr">₹5.00 Cr — ₹20.00 Cr</option>
+            <option value="above20cr">₹20.00 Cr+ (Trophy)</option>
+          </select>
+
+          <!-- Property Type Dropdown -->
+          <select class="filter-select" id="typeFilter" onchange="applyAllFilters()">
+            <option value="all">Property Type (All)</option>
+            <option value="Penthouse">Sky Penthouse</option>
+            <option value="Villa">Architectural Villa</option>
+            <option value="Waterfront">Waterfront Estate</option>
+            <option value="Mews">Heritage Mews</option>
+            <option value="Pavilion">Minimalist Pavilion</option>
+          </select>
+
+          <!-- Beds & Baths Dropdown -->
+          <select class="filter-select" id="bedsFilter" onchange="applyAllFilters()">
+            <option value="all">Bedrooms (Any)</option>
+            <option value="3">3+ Bedrooms</option>
+            <option value="4">4+ Bedrooms</option>
+            <option value="5">5+ Bedrooms</option>
+          </select>
+        </div>
+
+        <!-- Map / List Toggle (For Responsive & Split Switch) -->
+        <div class="view-toggle-group">
+          <button class="view-toggle-btn active" id="btnViewSplit" onclick="setViewMode('split')">🗺️ Split Map</button>
+          <button class="view-toggle-btn" id="btnViewList" onclick="setViewMode('list')">📋 List</button>
+          <button class="view-toggle-btn" id="btnViewMap" onclick="setViewMode('map')">📍 Map Only</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ACTIVE CHIPS & SORT BAR -->
+  <div class="chips-sort-bar">
+    <div class="container-wide">
+      <div class="chips-sort-inner">
+        <!-- Active Filter Chips -->
+        <div class="active-chips-list" id="activeChipsContainer">
+          <!-- Dynamically Injected Chips -->
+        </div>
+
+        <!-- Results Count & Sort Dropdown -->
+        <div class="sort-count-group">
+          <span class="results-count-text" id="resultsCount">12 Residences Found</span>
+          <select class="sort-select" id="sortSelect" onchange="applyAllFilters()">
+            <option value="relevance">Sort: Most Relevant</option>
+            <option value="newest">Sort: Newest Added</option>
+            <option value="priceLow">Price: Low to High</option>
+            <option value="priceHigh">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. SPLIT-VIEW CONTAINER (LEFT MAP 46%, RIGHT RESULTS 54%) -->
+  <main class="split-search-container mode-split" id="splitSearchContainer">
+    
+    <!-- Left Column: Sticky Map -->
+    <div class="map-panel" id="mapPanel">
+      <div id="leafletMap" aria-label="Interactive Indian Property Map"></div>
+    </div>
+
+    <!-- Right Column: Independently-Scrolling Results Grid -->
+    <div class="results-panel" id="resultsPanel">
+      <div class="listings-grid" id="listingsGrid">
+        <!-- 12 Real-DOM Property Cards loaded for crawlability & instant indexability -->
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-row">
+        <button class="page-num-btn active">1</button>
+        <button class="page-num-btn">2</button>
+        <button class="page-num-btn">3</button>
+        <span class="page-ellipsis">…</span>
+        <button class="page-num-btn">12</button>
+        <button class="page-num-btn" style="width: auto; padding: 0 1rem; border-radius: 9999px;">Next →</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Scratchpad Floating Dock -->
+  <div class="scratchpad-floating-dock" onclick="showToast('Portfolio scratchpad active with saved estates')">
+    <span>📌 Estate Scratchpad</span>
+    <span class="dock-badge" id="dockCount">0</span>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="toastNotification"><span id="toastMsg">Notification</span></div>
+
+  <script>
+    /* =========================================================================
+       PROPERTIES DATASET (India-Localized Real Estate Coordinates & Specs)
+       ========================================================================= */
+    const PROPERTIES = [
+      {
+        id: "p1",
+        title: "The Glass Horizon Penthouse",
+        mode: "sale",
+        type: "Penthouse",
+        priceINR: 286000000,
+        priceDisplay: "₹28.60 Cr",
+        status: "For Sale",
+        beds: 4,
+        baths: 4.5,
+        sqft: 5200,
+        locality: "Sector 17, Chandigarh",
+        fullAddress: "Duplex Penthouse 12B, Tower A, Sector 17, Chandigarh, Punjab 160017",
+        lat: 30.7398,
+        lng: 76.7827,
+        img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+        slug: "glass-horizon-penthouse"
+      },
+      {
+        id: "p2",
+        title: "The Aspen Ridge Sanctuary",
+        mode: "sale",
+        type: "Villa",
+        priceINR: 455000000,
+        priceDisplay: "₹45.50 Cr",
+        status: "For Sale",
+        beds: 6,
+        baths: 7,
+        sqft: 8400,
+        locality: "DLF Phase 5, Gurugram",
+        fullAddress: "Sanctuary Estate 4, Horizon Drive, DLF Phase 5, Gurugram, Haryana 122009",
+        lat: 28.4595,
+        lng: 77.0266,
+        img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+        slug: "aspen-ridge-sanctuary"
+      },
+      {
+        id: "p3",
+        title: "Villa Botanica Waterfront",
+        mode: "sale",
+        type: "Waterfront",
+        priceINR: 368000000,
+        priceDisplay: "₹36.80 Cr",
+        status: "For Sale",
+        beds: 5,
+        baths: 5.5,
+        sqft: 6800,
+        locality: "Bandra West, Mumbai",
+        fullAddress: "Villa Botanica, Carter Road, Bandra West, Mumbai, Maharashtra 400050",
+        lat: 19.0596,
+        lng: 72.8295,
+        img: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80",
+        slug: "villa-botanica-waterfront"
+      },
+      {
+        id: "p4",
+        title: "Belgravia Heritage Mews",
+        mode: "sale",
+        type: "Mews",
+        priceINR: 245000000,
+        priceDisplay: "₹24.50 Cr",
+        status: "For Sale",
+        beds: 4,
+        baths: 4,
+        sqft: 4600,
+        locality: "Golf Course Road, Gurugram",
+        fullAddress: "Mews Enclave 18, Sector 42, Golf Course Road, Gurugram, Haryana 122002",
+        lat: 28.4410,
+        lng: 77.0980,
+        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+        slug: "belgravia-heritage-mews"
+      },
+      {
+        id: "p5",
+        title: "Kyoto Minimalist Pavilion",
+        mode: "sale",
+        type: "Pavilion",
+        priceINR: 182000000,
+        priceDisplay: "₹18.20 Cr",
+        status: "For Sale",
+        beds: 4,
+        baths: 4,
+        sqft: 5100,
+        locality: "Whitefield, Bengaluru",
+        fullAddress: "Pavilion 7, Palm Meadows Avenue, Whitefield, Bengaluru, Karnataka 560066",
+        lat: 12.9698,
+        lng: 77.7500,
+        img: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80",
+        slug: "kyoto-minimalist-pavilion"
+      },
+      {
+        id: "p6",
+        title: "The Azure Sky Residence",
+        mode: "sale",
+        type: "Waterfront",
+        priceINR: 320000000,
+        priceDisplay: "₹32.00 Cr",
+        status: "For Sale",
+        beds: 5,
+        baths: 6,
+        sqft: 7200,
+        locality: "Sushant Lake Vista, Panchkula",
+        fullAddress: "Villa 10, Lake Promenade, Sushant Lake Vista, Panchkula, Haryana 134109",
+        lat: 30.6942,
+        lng: 76.8606,
+        img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+        slug: "azure-sky-residence"
+      },
+      {
+        id: "p7",
+        title: "Skyline Atelier Penthouse",
+        mode: "rent",
+        type: "Penthouse",
+        priceINR: 420000,
+        priceDisplay: "₹4.20 L / mo",
+        status: "For Rent",
+        beds: 3,
+        baths: 3.5,
+        sqft: 3800,
+        locality: "Sector 17, Chandigarh",
+        fullAddress: "Sky Atelier 14, Tower B, Sector 17, Chandigarh, Punjab 160017",
+        lat: 30.7350,
+        lng: 76.7780,
+        img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80",
+        slug: "skyline-atelier-penthouse"
+      },
+      {
+        id: "p8",
+        title: "Golf View Garden Villa",
+        mode: "rent",
+        type: "Villa",
+        priceINR: 750000,
+        priceDisplay: "₹7.50 L / mo",
+        status: "For Rent",
+        beds: 5,
+        baths: 5,
+        sqft: 6200,
+        locality: "Golf Course Road, Gurugram",
+        fullAddress: "The Aralias Wing C, Golf Course Road, Gurugram, Haryana 122002",
+        lat: 28.4480,
+        lng: 77.1020,
+        img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+        slug: "golf-view-garden-villa"
+      },
+      {
+        id: "p9",
+        title: "Sea-Breeze Sky Suite",
+        mode: "rent",
+        type: "Penthouse",
+        priceINR: 520000,
+        priceDisplay: "₹5.20 L / mo",
+        status: "For Rent",
+        beds: 3,
+        baths: 3,
+        sqft: 3400,
+        locality: "Bandra West, Mumbai",
+        fullAddress: "Suite 19, Bandra Bandstand Promenade, Bandra West, Mumbai, Maharashtra 400050",
+        lat: 19.0550,
+        lng: 72.8350,
+        img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80",
+        slug: "sea-breeze-sky-suite"
+      },
+      {
+        id: "p10",
+        title: "Garden Courtyard Residence",
+        mode: "rent",
+        type: "Pavilion",
+        priceINR: 380000,
+        priceDisplay: "₹3.80 L / mo",
+        status: "For Rent",
+        beds: 4,
+        baths: 4,
+        sqft: 4200,
+        locality: "Indiranagar, Bengaluru",
+        fullAddress: "Residence 88, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038",
+        lat: 12.9784,
+        lng: 77.6408,
+        img: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=800&q=80",
+        slug: "garden-courtyard-residence"
+      },
+      {
+        id: "p11",
+        title: "Lakefront Palm Villa",
+        mode: "rent",
+        type: "Waterfront",
+        priceINR: 350000,
+        priceDisplay: "₹3.50 L / mo",
+        status: "For Rent",
+        beds: 4,
+        baths: 4.5,
+        sqft: 4800,
+        locality: "Sushant Lake Vista, Panchkula",
+        fullAddress: "Lakefront Villa 6, Sector 4, Panchkula, Haryana 134112",
+        lat: 30.6900,
+        lng: 76.8520,
+        img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+        slug: "lakefront-palm-villa"
+      },
+      {
+        id: "p12",
+        title: "The Coconut Grove Estate",
+        mode: "sale",
+        type: "Villa",
+        priceINR: 165000000,
+        priceDisplay: "₹16.50 Cr",
+        status: "For Sale",
+        beds: 4,
+        baths: 4.5,
+        sqft: 5600,
+        locality: "Assagao, North Goa",
+        fullAddress: "Estate 3, Badem Badem Road, Assagao, North Goa, Goa 403507",
+        lat: 15.5900,
+        lng: 73.7740,
+        img: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80",
+        slug: "coconut-grove-estate"
+      }
+    ];
+
+    /* Shared INR Currency Formatter Helper */
+    function formatINR(val, isRental = false) {
+      if (!val) return '₹0';
+      if (val >= 10000000) {
+        const cr = val / 10000000;
+        return `₹${cr.toFixed(2)} Cr`;
+      } else if (val >= 100000) {
+        const l = val / 100000;
+        return `₹${l.toFixed(2)} L${isRental ? ' / mo' : ''}`;
+      }
+      return `₹${val.toLocaleString('en-IN')}`;
+    }
+
+    /* State Variables */
+    let activeListingMode = 'all';
+    let currentFilteredList = [...PROPERTIES];
+    let savedList = JSON.parse(localStorage.getItem('propnexus_saved_estates') || '[]');
+    let leafletMapInstance = null;
+    let mapMarkers = {};
+
+    /* =========================================================================
+       LEAFLET MAP INITIALIZATION & PIN MARKERS
+       ========================================================================= */
+    function initLeafletMap() {
+      // Default center: Chandigarh & Tri-City HQ (30.7333° N, 76.7794° E)
+      leafletMapInstance = L.map('leafletMap', {
+        center: [30.7333, 76.7794],
+        zoom: 11,
+        zoomControl: true,
+        scrollWheelZoom: true
+      });
+
+      // CartoDB Positron clean architectural tiles (Free, elegant light map theme)
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; OpenStreetMap contributors',
+        subdomains: 'abcd',
+        maxZoom: 19
+      }).addTo(leafletMapInstance);
+
+      renderMapMarkers(PROPERTIES);
+    }
+
+    /* (Optional) Google Maps Initialization Hook for one-line swap */
+    function initGoogleMap() {
+      // Isolate Google Maps logic here if API key is provided
+      console.log('Google Maps ready to initialize when API key configured.');
+    }
+
+    function renderMapMarkers(items) {
+      // Clear existing markers
+      Object.values(mapMarkers).forEach(m => leafletMapInstance.removeLayer(m));
+      mapMarkers = {};
+
+      const bounds = [];
+      items.forEach(item => {
+        const pinHtml = `<div class="custom-brass-pin" id="pin_${item.id}">${item.priceDisplay}</div>`;
+        const customIcon = L.divIcon({
+          html: pinHtml,
+          className: 'brass-pin-container',
+          iconSize: [80, 28],
+          iconAnchor: [40, 14]
+        });
+
+        const marker = L.marker([item.lat, item.lng], { icon: customIcon }).addTo(leafletMapInstance);
+
+        const popupContent = `
+          <div class="map-popup-card">
+            <img src="${item.img}" alt="${item.title}" class="map-popup-thumb" />
+            <div class="map-popup-price">${item.priceDisplay}</div>
+            <div class="map-popup-title">${item.title}</div>
+            <div class="map-popup-addr">${item.locality}</div>
+            <div style="margin-top: 0.5rem;">
+              <a href="buy.html" style="font-size: 0.75rem; font-weight: 700; color: #A9812F;">View Residence Details →</a>
+            </div>
+          </div>
+        `;
+        marker.bindPopup(popupContent);
+
+        // Marker Click & Hover Interactions
+        marker.on('click', () => {
+          highlightCardInList(item.id);
+        });
+        marker.on('mouseover', () => {
+          highlightCardInList(item.id, false);
+          const pinEl = document.getElementById(`pin_${item.id}`);
+          if (pinEl) pinEl.classList.add('active');
+        });
+        marker.on('mouseout', () => {
+          unhighlightCardInList(item.id);
+          const pinEl = document.getElementById(`pin_${item.id}`);
+          if (pinEl) pinEl.classList.remove('active');
+        });
+
+        mapMarkers[item.id] = marker;
+        bounds.push([item.lat, item.lng]);
+      });
+
+      if (bounds.length > 0) {
+        leafletMapInstance.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+      }
+    }
+
+    /* =========================================================================
+       RENDER RESULTS GRID IN DOM
+       ========================================================================= */
+    function renderListingsGrid(items) {
+      const container = document.getElementById('listingsGrid');
+      const countEl = document.getElementById('resultsCount');
+      if (countEl) countEl.textContent = `${items.length} Residence${items.length === 1 ? '' : 's'} Found`;
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; padding: 4rem 2rem; text-align: center; background: #ffffff; border-radius: 16px; border: 1px solid var(--hairline-light);">
+            <h3 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 0.5rem;">No Matching Residences Found</h3>
+            <p style="color: var(--color-ink-400); margin-bottom: 1.5rem;">Try widening your locality or price range filters.</p>
+            <button onclick="clearAllFilters()" class="pill-btn pill-btn-black">Clear All Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const isSaved = savedList.includes(item.id);
+        return `
+          <article class="property-card" id="card_${item.id}" 
+                   onmouseenter="handleCardHover('${item.id}', true)" 
+                   onmouseleave="handleCardHover('${item.id}', false)"
+                   onclick="handleCardClick('${item.id}')">
+            
+            <div class="card-media-wrap">
+              <span class="card-status-badge">${item.status}</span>
+              <div class="card-actions-row">
+                <button class="card-icon-btn ${isSaved ? 'saved' : ''}" onclick="event.stopPropagation(); toggleSaveItem('${item.id}')" title="Save to Scratchpad">
+                  ${isSaved ? '✓' : '📌'}
+                </button>
+                <button class="card-icon-btn" onclick="event.stopPropagation(); shareItem('${item.title}')" title="Share Estate">
+                  🔗
+                </button>
+              </div>
+              <img src="${item.img}" alt="${item.title}" loading="lazy" />
+            </div>
+
+            <div class="card-body">
+              <div class="card-price">${item.priceDisplay}</div>
+              <h3 class="card-title">
+                <a href="buy.html">${item.title}</a>
+              </h3>
+              <div class="card-specs-row">
+                <span>${item.beds} Beds</span>
+                <span>•</span>
+                <span>${item.baths} Baths</span>
+                <span>•</span>
+                <span>${item.sqft.toLocaleString('en-IN')} sq ft</span>
+              </div>
+              <div class="card-address">${item.fullAddress}</div>
+            </div>
+
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       INTERACTION SYNC: HOVER & CLICK BETWEEN CARDS & MAP
+       ========================================================================= */
+    function handleCardHover(id, isHover) {
+      const marker = mapMarkers[id];
+      const pinEl = document.getElementById(`pin_${id}`);
+      if (marker && pinEl) {
+        if (isHover) {
+          pinEl.classList.add('active');
+        } else {
+          pinEl.classList.remove('active');
+        }
+      }
+    }
+
+    function handleCardClick(id) {
+      const item = PROPERTIES.find(p => p.id === id);
+      const marker = mapMarkers[id];
+      if (item && marker && leafletMapInstance) {
+        leafletMapInstance.setView([item.lat, item.lng], 14, { animate: true });
+        marker.openPopup();
+      }
+    }
+
+    function highlightCardInList(id, scroll = true) {
+      document.querySelectorAll('.property-card').forEach(c => c.classList.remove('highlighted'));
+      const card = document.getElementById(`card_${id}`);
+      if (card) {
+        card.classList.add('highlighted');
+        if (scroll) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    function unhighlightCardInList(id) {
+      const card = document.getElementById(`card_${id}`);
+      if (card) card.classList.remove('highlighted');
+    }
+
+    /* =========================================================================
+       FILTERING, SEARCH & SORT LOGIC
+       ========================================================================= */
+    function applyAllFilters() {
+      const searchVal = document.getElementById('searchInput').value.trim().toLowerCase();
+      const locVal = document.getElementById('localityFilter').value;
+      const priceVal = document.getElementById('priceFilter').value;
+      const typeVal = document.getElementById('typeFilter').value;
+      const bedsVal = document.getElementById('bedsFilter').value;
+      const sortVal = document.getElementById('sortSelect').value;
+
+      currentFilteredList = PROPERTIES.filter(item => {
+        // Mode filter (Sale / Rent)
+        if (activeListingMode !== 'all' && item.mode !== activeListingMode) return false;
+
+        // Search text filter
+        if (searchVal) {
+          const hay = `${item.title} ${item.locality} ${item.fullAddress} ${item.type}`.toLowerCase();
+          if (!hay.includes(searchVal)) return false;
+        }
+
+        // Locality filter
+        if (locVal !== 'all' && item.locality !== locVal) return false;
+
+        // Property type filter
+        if (typeVal !== 'all' && item.type !== typeVal) return false;
+
+        // Beds filter
+        if (bedsVal !== 'all' && item.beds < parseInt(bedsVal, 10)) return false;
+
+        // Price range filter
+        if (priceVal === 'under1cr' && item.priceINR >= 10000000) return false;
+        if (priceVal === '1to5cr' && (item.priceINR < 10000000 || item.priceINR > 50000000)) return false;
+        if (priceVal === '5to20cr' && (item.priceINR < 50000000 || item.priceINR > 200000000)) return false;
+        if (priceVal === 'above20cr' && item.priceINR <= 200000000) return false;
+
+        return true;
+      });
+
+      // Sorting
+      if (sortVal === 'priceLow') {
+        currentFilteredList.sort((a, b) => a.priceINR - b.priceINR);
+      } else if (sortVal === 'priceHigh') {
+        currentFilteredList.sort((a, b) => b.priceINR - a.priceINR);
+      } else if (sortVal === 'newest') {
+        currentFilteredList.sort((a, b) => b.id.localeCompare(a.id));
+      }
+
+      renderListingsGrid(currentFilteredList);
+      renderMapMarkers(currentFilteredList);
+      renderActiveChips();
+    }
+
+    function setListingMode(mode, btn) {
+      activeListingMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyAllFilters();
+    }
+
+    function handleSearchInput(val) {
+      const clearBtn = document.getElementById('searchClearBtn');
+      if (clearBtn) clearBtn.classList.toggle('visible', val.length > 0);
+      applyAllFilters();
+    }
+
+    function clearSearchInput() {
+      const inp = document.getElementById('searchInput');
+      if (inp) {
+        inp.value = '';
+        document.getElementById('searchClearBtn').classList.remove('visible');
+        applyAllFilters();
+      }
+    }
+
+    function renderActiveChips() {
+      const container = document.getElementById('activeChipsContainer');
+      const chips = [];
+
+      const searchVal = document.getElementById('searchInput').value.trim();
+      const locVal = document.getElementById('localityFilter').value;
+      const priceVal = document.getElementById('priceFilter').value;
+      const typeVal = document.getElementById('typeFilter').value;
+      const bedsVal = document.getElementById('bedsFilter').value;
+
+      if (activeListingMode !== 'all') {
+        chips.push({ label: `Mode: ${activeListingMode === 'sale' ? 'For Sale' : 'For Rent'}`, reset: () => setListingMode('all', document.querySelector('.mode-btn[data-mode="all"]')) });
+      }
+      if (searchVal) {
+        chips.push({ label: `Query: "${searchVal}"`, reset: () => clearSearchInput() });
+      }
+      if (locVal !== 'all') {
+        chips.push({ label: `Locality: ${locVal}`, reset: () => { document.getElementById('localityFilter').value = 'all'; applyAllFilters(); } });
+      }
+      if (typeVal !== 'all') {
+        chips.push({ label: `Type: ${typeVal}`, reset: () => { document.getElementById('typeFilter').value = 'all'; applyAllFilters(); } });
+      }
+      if (priceVal !== 'all') {
+        chips.push({ label: `Price: Filtered`, reset: () => { document.getElementById('priceFilter').value = 'all'; applyAllFilters(); } });
+      }
+      if (bedsVal !== 'all') {
+        chips.push({ label: `Beds: ${bedsVal}+`, reset: () => { document.getElementById('bedsFilter').value = 'all'; applyAllFilters(); } });
+      }
+
+      if (chips.length === 0) {
+        container.innerHTML = `<span style="font-size: 0.78rem; color: var(--color-ink-400);">Showing All Indian Enclaves</span>`;
+        return;
+      }
+
+      container.innerHTML = chips.map((c, idx) => `
+        <span class="filter-chip">
+          ${c.label}
+          <button onclick="removeChip(${idx})">✕</button>
+        </span>
+      `).join('') + `
+        <span class="filter-chip clear-all-chip" onclick="clearAllFilters()">Clear All ✕</span>
+      `;
+
+      window._currentChips = chips;
+    }
+
+    function removeChip(idx) {
+      if (window._currentChips && window._currentChips[idx]) {
+        window._currentChips[idx].reset();
+      }
+    }
+
+    function clearAllFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchClearBtn').classList.remove('visible');
+      document.getElementById('localityFilter').value = 'all';
+      document.getElementById('priceFilter').value = 'all';
+      document.getElementById('typeFilter').value = 'all';
+      document.getElementById('bedsFilter').value = 'all';
+      activeListingMode = 'all';
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      const allModeBtn = document.querySelector('.mode-btn[data-mode="all"]');
+      if (allModeBtn) allModeBtn.classList.add('active');
+
+      applyAllFilters();
+      showToast('All search filters reset');
+    }
+
+    /* View Mode Switcher */
+    function setViewMode(mode) {
+      document.querySelectorAll('.view-toggle-btn').forEach(b => b.classList.remove('active'));
+      const container = document.getElementById('splitSearchContainer');
+      const mapPanel = document.getElementById('mapPanel');
+      const resultsPanel = document.getElementById('resultsPanel');
+
+      // Clear inline styles if any
+      container.style.gridTemplateColumns = '';
+      container.style.display = '';
+      mapPanel.style.display = '';
+      resultsPanel.style.display = '';
+
+      container.classList.remove('mode-split', 'mode-list', 'mode-map');
+
+      if (mode === 'split') {
+        const btn = document.getElementById('btnViewSplit');
+        if (btn) btn.classList.add('active');
+        container.classList.add('mode-split');
+      } else if (mode === 'list') {
+        const btn = document.getElementById('btnViewList');
+        if (btn) btn.classList.add('active');
+        container.classList.add('mode-list');
+      } else if (mode === 'map') {
+        const btn = document.getElementById('btnViewMap');
+        if (btn) btn.classList.add('active');
+        container.classList.add('mode-map');
+      }
+
+      if (leafletMapInstance) {
+        setTimeout(() => leafletMapInstance.invalidateSize(), 150);
+      }
+    }
+
+    /* Scratchpad Toggle */
+    function toggleSaveItem(id) {
+      const idx = savedList.indexOf(id);
+      if (idx > -1) {
+        savedList.splice(idx, 1);
+        showToast('Removed from Scratchpad');
+      } else {
+        savedList.push(id);
+        showToast('Pinned to Estate Scratchpad 📌');
+      }
+      localStorage.setItem('propnexus_saved_estates', JSON.stringify(savedList));
+      document.getElementById('dockCount').textContent = savedList.length;
+      renderListingsGrid(currentFilteredList);
+    }
+
+    function shareItem(title) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href);
+        showToast(`Listing link copied: "${title}" 📋`);
+      } else {
+        showToast(`Shared "${title}"`);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastNotification');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    /* Page Init */
+    document.addEventListener('DOMContentLoaded', () => {
+      initLeafletMap();
+      renderListingsGrid(PROPERTIES);
+      renderActiveChips();
+      document.getElementById('dockCount').textContent = savedList.length;
+    });
+  </script>
+</body>
+</html>

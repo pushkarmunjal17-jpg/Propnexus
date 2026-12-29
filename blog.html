@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog &amp; Luxury Market Intelligence — PropNexus India</title>
+  <meta name="description" content="Read curated Indian luxury real estate market reports, private wealth advisory insights, property tax strategies, and architecture forecasts by PropNexus." />
+  <link rel="canonical" href="https://propnexus.in/blog.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://propnexus.in/blog.html" />
+  <meta property="og:title" content="Blog &amp; Luxury Market Intelligence — PropNexus India" />
+  <meta property="og:description" content="Market reports, architectural commentary, and private wealth real estate structuring across India." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="PropNexus" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP 3.12, ScrollTrigger, & Lenis Smooth Inertia Scrolling -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js"></script>
+
+  <style>
+    /* Lenis Smooth Scroll */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    :root {
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+
+      --color-bone: #f7f6f2;
+      --color-bone-dark: #eeebe3;
+      --color-ink-900: #0d0f12;
+      --color-ink-800: #16181d;
+      --color-ink-700: #232730;
+      --color-ink-600: #424754;
+      --color-ink-400: #7b8190;
+      --color-ink-300: #a5abb8;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --hairline-light: rgba(13, 15, 18, 0.12);
+      --hairline-dark: rgba(255, 255, 255, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; background-color: var(--color-bone); color: var(--color-ink-900); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { overflow-x: hidden; min-height: 100vh; line-height: 1.6; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; outline: none; }
+
+    .container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 2rem; }
+    .container-wide { width: 100%; max-width: 1520px; margin: 0 auto; padding: 0 2rem; }
+
+    .font-mono-eyebrow { font-family: var(--font-mono); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; color: var(--color-ink-400); display: inline-block; margin-bottom: 1.25rem; }
+    .font-mono-eyebrow.dark { color: rgba(255, 255, 255, 0.65); }
+
+    .two-tone-heading { font-family: var(--font-serif); font-size: clamp(2.4rem, 4.5vw, 4.2rem); line-height: 1.08; letter-spacing: -0.025em; }
+    .two-tone-heading .solid { color: var(--color-ink-900); font-weight: 500; }
+    .two-tone-heading .muted { color: var(--color-ink-400); font-style: italic; font-weight: 300; }
+
+    .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.85rem 1.85rem; border-radius: 9999px; font-size: 0.92rem; font-weight: 600; transition: transform 300ms var(--ease-out-expo), background-color 250ms ease, box-shadow 300ms ease; will-change: transform; }
+    .pill-btn-black { background-color: var(--color-ink-900); color: #ffffff; box-shadow: 0 4px 16px rgba(13, 15, 18, 0.18); }
+    .pill-btn-black:hover { background-color: #2a2e38; transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 28px rgba(13, 15, 18, 0.28); }
+    .pill-btn-white { background-color: #ffffff; color: var(--color-ink-900); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12); }
+    .pill-btn-white:hover { background-color: var(--color-bone); transform: translateY(-2px) scale(1.02); }
+    .pill-btn-outline { border: 1px solid var(--hairline-light); color: var(--color-ink-900); background-color: transparent; }
+    .pill-btn-outline:hover { background-color: var(--color-ink-900); color: #ffffff; transform: translateY(-2px); }
+
+    /* Sticky Nav */
+    .site-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 1.2rem 0; transition: all 350ms var(--ease-out-expo); animation: headerSlideDown 0.8s var(--ease-out-expo) forwards; background: linear-gradient(180deg, rgba(11, 12, 14, 0.7) 0%, rgba(11, 12, 14, 0.25) 75%, transparent 100%); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    @keyframes headerSlideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .site-header.scrolled { background: rgba(247, 246, 242, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--hairline-light); padding: 0.85rem 0; box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .brand-logo { font-family: var(--font-sans); font-style: normal; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.04em; color: #ffffff; display: inline-flex; align-items: center; gap: 2px; transition: color 250ms ease; }
+    .brand-logo .dot { width: 5px; height: 5px; border-radius: 50%; background-color: #ffffff; display: inline-block; margin-top: 0.15rem; transition: background 250ms ease; }
+    .site-header.scrolled .brand-logo { color: var(--color-ink-900); }
+    .site-header.scrolled .brand-logo .dot { background-color: var(--color-ink-900); }
+    .nav-menu { display: flex; align-items: center; gap: 2.25rem; list-style: none; }
+    .nav-item a { font-size: 0.95rem; font-weight: 600; color: rgba(255, 255, 255, 0.92); position: relative; padding: 0.25rem 0; transition: color 200ms ease; text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
+    .nav-item a:hover, .nav-item.active a { color: #ffffff; }
+    .nav-item.active a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background-color: #ffffff; box-shadow: 0 0 6px rgba(255,255,255,0.5); }
+    .site-header.scrolled .nav-item a { color: var(--color-ink-700); font-weight: 500; text-shadow: none; }
+    .site-header.scrolled .nav-item a:hover, .site-header.scrolled .nav-item.active a { color: var(--color-ink-900); font-weight: 600; }
+    .site-header.scrolled .nav-item.active a::after { background-color: var(--color-ink-900); box-shadow: none; }
+    .site-header .nav-actions .pill-btn-black { background-color: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(8px); transition: all 250ms ease; }
+    .site-header .nav-actions .pill-btn-black:hover { background-color: #ffffff; color: var(--color-ink-900); }
+    .site-header.scrolled .nav-actions .pill-btn-black { background-color: var(--color-ink-900); color: #ffffff; border: 1px solid transparent; }
+    .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; padding: 0.5rem; }
+    .mobile-menu-btn span { display: block; width: 22px; height: 2px; background-color: #ffffff; transition: all 250ms ease; }
+    .site-header.scrolled .mobile-menu-btn span { background-color: var(--color-ink-900); }
+
+    /* Sub-Hero (65vh) */
+    .subhero-section { position: relative; width: 100%; height: 65vh; min-height: 500px; display: flex; align-items: center; justify-content: center; text-align: center; color: #ffffff; background-color: #0b0c0e; overflow: hidden; padding-top: 5rem; }
+    .subhero-media { position: absolute; inset: 0; z-index: 1; }
+    .subhero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; filter: brightness(0.75); transform: scale(1.08); animation: subheroZoom 2.8s var(--ease-out-expo) forwards; will-change: transform; }
+    @keyframes subheroZoom { from { transform: scale(1.12); filter: brightness(0.5); } to { transform: scale(1.0); filter: brightness(0.75); } }
+    .subhero-overlay { position: absolute; inset: 0; z-index: 2; background: radial-gradient(circle at 50% 45%, rgba(13,15,18,0.4) 0%, rgba(13,15,18,0.75) 75%, rgba(13,15,18,0.96) 100%); }
+    .subhero-content { position: relative; z-index: 3; max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Category Filter Bar */
+    .category-filter-wrap { position: sticky; top: 72px; z-index: 90; padding: 1.25rem 0; background: rgba(247, 246, 242, 0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--hairline-light); }
+    .filter-pills-row { display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+    .category-filter-btn { padding: 0.6rem 1.35rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; border: 1px solid var(--hairline-light); background: #ffffff; color: var(--color-ink-700); transition: all 250ms ease; cursor: pointer; }
+    .category-filter-btn:hover, .category-filter-btn.active { background: var(--color-ink-900); color: #ffffff; border-color: var(--color-ink-900); }
+
+    /* Vertical Blog Row List Pattern (8–10 Posts) */
+    .blog-section { padding: 6.5rem 0 8.5rem; background-color: var(--color-bone); }
+    .blog-list { display: flex; flex-direction: column; }
+    .blog-row { padding: 4rem 0; border-top: 1px solid var(--hairline-light); display: grid; grid-template-columns: 1fr 340px; gap: 4rem; align-items: center; transition: transform 300ms var(--ease-out-expo), box-shadow 300ms ease; }
+    .blog-row:last-child { border-bottom: 1px solid var(--hairline-light); }
+    .blog-row:hover { transform: translateY(-4px); }
+    .blog-date-badge { font-family: var(--font-mono); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-ink-400); margin-bottom: 0.75rem; display: block; }
+    .blog-row-title { font-family: var(--font-serif); font-size: clamp(1.8rem, 2.8vw, 2.3rem); line-height: 1.2; font-weight: 500; margin-bottom: 1rem; }
+    .blog-row-desc { font-size: 1.05rem; line-height: 1.65; color: var(--color-ink-600); margin-bottom: 1.75rem; max-width: 680px; }
+    .blog-masonry-thumb { height: 220px; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 30px rgba(13,15,18,0.06); }
+    .blog-masonry-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out-expo); }
+    .blog-row:hover .blog-masonry-thumb img { transform: scale(1.06); }
+
+    /* Footer & Shared Elements */
+    .site-footer { background-color: var(--color-ink-900); color: #ffffff; padding: 7rem 0 3rem; }
+    .footer-grid-top { display: grid; grid-template-columns: 1.6fr 1.1fr 1.1fr; gap: 4rem; margin-bottom: 6rem; }
+    .footer-brand h2 { font-family: var(--font-serif); font-style: italic; font-size: 2.2rem; margin-bottom: 1.25rem; }
+    .footer-col h4 { font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(255,255,255,0.45); margin-bottom: 1.75rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+    .footer-links a { color: rgba(255,255,255,0.8); font-size: 0.95rem; }
+    .footer-wordmark-wrap { border-top: 1px solid var(--hairline-dark); border-bottom: 1px solid var(--hairline-dark); padding: 4rem 0; text-align: center; margin-bottom: 3rem; }
+    .footer-oversized-wordmark { font-family: var(--font-serif); font-size: clamp(3.5rem, 12.5vw, 12rem); font-weight: 700; color: rgba(255,255,255,0.12); text-transform: uppercase; user-select: none; }
+    .footer-bottom { display: flex; justify-content: space-between; color: rgba(255,255,255,0.45); font-size: 0.85rem; flex-wrap: wrap; gap: 1rem; }
+
+    /* Scratchpad Dock & Modals */
+    .scratchpad-floating-dock { position: fixed; bottom: 2rem; right: 2rem; z-index: 95; display: flex; align-items: center; gap: 0.75rem; background: var(--color-ink-900); color: #ffffff; padding: 0.65rem 1.25rem; border-radius: 9999px; box-shadow: 0 16px 40px rgba(0,0,0,0.3); cursor: pointer; }
+    .dock-badge { background: #ffffff; color: var(--color-ink-900); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 9999px; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(13,15,18,0.7); backdrop-filter: blur(10px); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 1.5rem; opacity: 0; pointer-events: none; transition: opacity 300ms ease; }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal-card { background: #ffffff; border-radius: 20px; max-width: 620px; width: 100%; padding: 2.5rem; position: relative; max-height: 90vh; overflow-y: auto; }
+    .modal-close-btn { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1.5rem; color: var(--color-ink-400); cursor: pointer; }
+
+    @media (max-width: 1024px) {
+      .blog-row { grid-template-columns: 1fr; gap: 2rem; }
+      .blog-masonry-thumb { height: 260px; }
+      .footer-grid-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-menu { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .footer-grid-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. STICKY NAV -->
+  <header id="siteHeader" class="site-header">
+    <div class="container-wide">
+      <div class="nav-inner">
+        <a href="../Page 1.html" class="brand-logo" aria-label="PropNexus Home">PropNexus<span class="dot"></span></a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-menu">
+            <li class="nav-item"><a href="../Page 1.html">Home</a></li>
+            <li class="nav-item"><a href="../Page 2/buy.html">Buy</a></li>
+            <li class="nav-item"><a href="../Page 3/sell.html">Sell</a></li>
+            <li class="nav-item"><a href="../Page 4/rent.html">Rent</a></li>
+            <li class="nav-item"><a href="../Page 5/about.html">About &amp; Agents</a></li>
+            <li class="nav-item active"><a href="blog.html">Blog</a></li>
+            <li class="nav-item"><a href="../Page 7/contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <a href="../Page 7/contact.html" class="pill-btn pill-btn-black">Inquire</a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. SUB-HERO (40vh) -->
+  <section class="subhero-section">
+    <div class="subhero-media">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=85" alt="Architectural Library and Intelligence Desk" />
+    </div>
+    <div class="subhero-overlay"></div>
+    <div class="container">
+      <div class="subhero-content">
+        <h1 class="two-tone-heading" style="color: #ffffff;">
+          <span style="font-weight: 500;">Blog &amp; Luxury</span> <span style="color: rgba(255,255,255,0.45); font-style: italic;">Resources.</span>
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CATEGORY FILTER ROW -->
+  <div class="category-filter-wrap">
+    <div class="container">
+      <div class="filter-pills-row">
+        <button class="category-filter-btn active" onclick="filterBlogPosts('all', this)">All Articles (10)</button>
+        <button class="category-filter-btn" onclick="filterBlogPosts('market', this)">Market Reports</button>
+        <button class="category-filter-btn" onclick="filterBlogPosts('buying', this)">Buying Tips</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. EXPANDED BLOG ROW LIST (10 ARTICLES) -->
+  <section class="blog-section">
+    <div class="container">
+      <div class="blog-list" id="blogListContainer">
+        <!-- Post -8 (Newest: October 27, 2026) -->
+        <article class="blog-row" data-category="buying" onclick="window.location.href='verify-plot-ownership-chandigarh.html'" style="cursor: pointer;">
+          <div>
+            <span class="blog-date-badge">OCTOBER 27, 2026 · BUYING TIPS</span>
+            <h3 class="blog-row-title"><a href="verify-plot-ownership-chandigarh.html">Plots for Sale in Chandigarh: How to Verify Ownership Before You Buy</a></h3>
+            <p class="blog-row-desc">A step-by-step 2026 guide to verifying plot ownership and title in Chandigarh before you pay a rupee.</p>
+            <a href="verify-plot-ownership-chandigarh.html" class="pill-btn pill-btn-outline" onclick="event.stopPropagation();">Read Guide →</a>
+          </div>
+          <div class="blog-masonry-thumb">
+            <a href="verify-plot-ownership-chandigarh.html" onclick="event.stopPropagation();">
+              <img src="../assets/images/chandigarh-plot-verification-2026.jpg" alt="Plots for Sale in Chandigarh: How to Verify Ownership Before You Buy" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Post -7 (Newest: October 20, 2026) -->
+        <article class="blog-row" data-category="market" onclick="window.location.href='luxury-villas-new-chandigarh-2026.html'" style="cursor: pointer;">
+          <div>
+            <span class="blog-date-badge">OCTOBER 20, 2026 · MARKET REPORTS</span>
+            <h3 class="blog-row-title"><a href="luxury-villas-new-chandigarh-2026.html">Inside New Chandigarh's Luxury Villas: What ₹1.5Cr+ Actually Buys</a></h3>
+            <p class="blog-row-desc">A first-hand look at New Chandigarh's luxury villa segment — layouts, builders, and what justifies the premium in 2026.</p>
+            <a href="luxury-villas-new-chandigarh-2026.html" class="pill-btn pill-btn-outline" onclick="event.stopPropagation();">Read Report →</a>
+          </div>
+          <div class="blog-masonry-thumb">
+            <a href="luxury-villas-new-chandigarh-2026.html" onclick="event.stopPropagation();">
+              <img src="../assets/images/new-chandigarh-luxury-villas-2026.jpg" alt="Inside New Chandigarh's Luxury Villas: What ₹1.5Cr+ Actually Buys" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Post -6 (Newest: October 13, 2026) -->
+        <article class="blog-row" data-category="buying" onclick="window.location.href='under-construction-projects-mohali-2026.html'" style="cursor: pointer;">
+          <div>
+            <span class="blog-date-badge">OCTOBER 13, 2026 · BUYING TIPS</span>
+            <h3 class="blog-row-title"><a href="under-construction-projects-mohali-2026.html">Under-Construction Projects in Mohali Worth Watching in 2026</a></h3>
+            <p class="blog-row-desc">Which under-construction Mohali projects are actually worth the wait in 2026 — RERA status, delivery timelines, and red flags.</p>
+            <a href="under-construction-projects-mohali-2026.html" class="pill-btn pill-btn-outline" onclick="event.stopPropagation();">Read Watchlist →</a>
+          </div>
+          <div class="blog-masonry-thumb">
+            <a href="under-construction-projects-mohali-2026.html" onclick="event.stopPropagation();">
+              <img src="../assets/images/mohali-under-construction-2026.jpg" alt="Under-Construction Projects in Mohali Worth Watching in 2026" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Post -5 (Newest: October 6, 2026) -->
+        <article class="blog-row" data-category="buying" onclick="window.location.href='gmada-eco-city-plots-explained.html'" style="cursor: pointer;">
+          <div>
+            <span class="blog-date-badge">OCTOBER 6, 2026 · BUYING TIPS</span>
+            <h3 class="blog-row-title"><a href="gmada-eco-city-plots-explained.html">GMADA Eco City Plots Explained: Scheme, Process, and Risks</a></h3>
+            <p class="blog-row-desc">What GMADA Eco City plots actually are, how allotment works, and the risks buyers overlook — a plain-English 2026 guide.</p>
+            <a href="gmada-eco-city-plots-explained.html" class="pill-btn pill-btn-outline" onclick="event.stopPropagation();">Read Guide →</a>
+          </div>
+          <div class="blog-masonry-thumb">
+            <a href="gmada-eco-city-plots-explained.html" onclick="event.stopPropagation();">
+              <img src="../assets/images/gmada-eco-city-scheme-guide.jpg" alt="GMADA Eco City Plots Explained: Scheme, Process, and Risks" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Post -4 (Newest: September 29, 2026) -->
+        <article class="blog-row" data-category="market" onclick="window.location.href='new-chandigarh-mullanpur-property-rates-2026.html'" style="cursor: pointer;">
+          <div>
+            <span class="blog-date-badge">SEPTEMBER 29, 2026 · MARKET REPORTS</span>
+            <h3 class="blog-row-title"><a href="new-chandigarh-mullanpur-property-rates-2026.html">New Chandigarh (Mullanpur) Property Rates in 2026: A Full Breakdown</a></h3>
+            <p class="blog-row-desc">Mullanpur/New Chandigarh property rates in 2026 — sector-wise pricing, GMADA Eco City data, and where the real appreciation is.</p>
+            <a href="new-chandigarh-mullanpur-property-rates-2026.html" class="pill-btn pill-btn-outline" onclick="event.stopPropagation();">Read Breakdown →</a>
+          </div>
+          <div class="blog-masonry-thumb">
+            <a href="new-chandigarh-mullanpur-property-rates-2026.html" onclick="event.stopPropagation();">
+              <img src="../assets/images/new-chandigarh-mullanpur-township.jpg" alt="New Chandigarh (Mullanpur) Property Rates in 2026: A Full Breakdown" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Post -3 (Newest: September 22, 2026) -->
+        <article class="blog-row" data-category="buying" onclick="window.location.href='zirakpur-vs-mohali-first-time-buyers.html'" style="cursor: pointer;">
+          <div>
+            <span class="blog-date-badge">SEPTEMBER 22, 2026 · BUYING TIPS</span>
+            <h3 class="blog-row-title"><a href="zirakpur-vs-mohali-first-time-buyers.html">Zirakpur vs Mohali: Where Should First-Time Buyers Look in 2026?</a></h3>
+            <p class="blog-row-desc">Zirakpur or Mohali for your first home? A side-by-side on price, connectivity, and long-term value.</p>
+            <a href="zirakpur-vs-mohali-first-time-buyers.html" class="pill-btn pill-btn-outline" onclick="event.stopPropagation();">Read Comparison →</a>
+          </div>
+          <div class="blog-masonry-thumb">
+            <a href="zirakpur-vs-mohali-first-time-buyers.html" onclick="event.stopPropagation();">
+              <img src="../assets/images/zirakpur-vs-mohali-highway.jpg" alt="Zirakpur vs Mohali: Where Should First-Time Buyers Look in 2026" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Post -2 (Newest: September 8, 2026) -->
+        <article class="blog-row" data-category="market" onclick="window.location.href='property-in-mohali-2026-guide.html'" style="cursor: pointer;">
+          <div>
+            <span class="blog-date-badge">SEPTEMBER 8, 2026 · MARKET REPORTS</span>
+            <h3 class="blog-row-title"><a href="property-in-mohali-2026-guide.html">Property in Mohali: Why It's the Tricity's Fastest-Growing Market</a></h3>
+            <p class="blog-row-desc">Mohali's IT-City growth is reshaping Tricity real estate. Here's what's actually driving demand in 2026, sector by sector.</p>
+            <a href="property-in-mohali-2026-guide.html" class="pill-btn pill-btn-outline" onclick="event.stopPropagation();">Read Report →</a>
+          </div>
+          <div class="blog-masonry-thumb">
+            <a href="property-in-mohali-2026-guide.html" onclick="event.stopPropagation();">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Property in Mohali: Why It's the Tricity's Fastest-Growing Market" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Post -1 (Newest: August 25, 2026) -->
+        <article class="blog-row" data-category="market" onclick="window.location.href='flats-for-sale-chandigarh-prices-2026.html'" style="cursor: pointer;">
+          <div>
+            <span class="blog-date-badge">AUGUST 25, 2026 · MARKET REPORTS</span>
+            <h3 class="blog-row-title"><a href="flats-for-sale-chandigarh-prices-2026.html">Flats for Sale in Chandigarh: 2026 Price-by-Sector Breakdown</a></h3>
+            <p class="blog-row-desc">Real 2026 asking prices for flats across Chandigarh's sectors, from budget to premium — updated quarterly by PropNexus.</p>
+            <a href="flats-for-sale-chandigarh-prices-2026.html" class="pill-btn pill-btn-outline" onclick="event.stopPropagation();">Read Breakdown →</a>
+          </div>
+          <div class="blog-masonry-thumb">
+            <a href="flats-for-sale-chandigarh-prices-2026.html" onclick="event.stopPropagation();">
+              <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Flats for Sale in Chandigarh: 2026 Price-by-Sector Breakdown" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Post 0 (Newest: August 11, 2026) -->
+        <article class="blog-row" data-category="buying" onclick="window.location.href='best-sector-to-invest-chandigarh-roi.html'" style="cursor: pointer;">
+          <div>
+            <span class="blog-date-badge">AUGUST 11, 2026 · BUYING TIPS</span>
+            <h3 class="blog-row-title"><a href="best-sector-to-invest-chandigarh-roi.html">Which Chandigarh Sector Gives the Best ROI in 2026?</a></h3>
+            <p class="blog-row-desc">We compared appreciation, rent yield, and liquidity across Chandigarh's top sectors — here's which ones actually deliver ROI in 2026.</p>
+            <a href="best-sector-to-invest-chandigarh-roi.html" class="pill-btn pill-btn-outline" onclick="event.stopPropagation();">Read Ranking →</a>
+          </div>
+          <div class="blog-masonry-thumb">
+            <a href="best-sector-to-invest-chandigarh-roi.html" onclick="event.stopPropagation();">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Which Chandigarh Sector Gives the Best ROI in 2026" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Post 1 -->
+        <article class="blog-row" data-category="market" onclick="window.location.href='blog-post.html'" style="cursor: pointer;">
+          <div>
+            <span class="blog-date-badge">July 28, 2026 · Market Reports</span>
+            <h3 class="blog-row-title"><a href="blog-post.html">Chandigarh &amp; Tri-City H1 2026 Luxury Real Estate Index</a></h3>
+            <p class="blog-row-desc">An empirical analysis of capital appreciation across Sector 17 penthouses and Panchkula lakefront estates showing a 14.8% YoY surge in institutional demand.</p>
+            <a href="blog-post.html" class="pill-btn pill-btn-outline" onclick="event.stopPropagation();">Read Analysis →</a>
+          </div>
+          <div class="blog-masonry-thumb">
+            <a href="blog-post.html" onclick="event.stopPropagation();">
+              <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Market Report" />
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FOOTER -->
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-grid-top">
+        <div class="footer-brand"><h2>PropNexus<span style="color:#ffffff;">.</span></h2><p>India's foremost private real estate advisory and intelligence network.</p></div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../Page 1.html#portfolio">All Residences</a></li>
+            <li><a href="../Page 2/buy.html">Buy Properties</a></li>
+            <li><a href="../Page 3/sell.html">Sell Your Property</a></li>
+            <li><a href="../Page 4/rent.html">Rent Luxury Homes</a></li>
+            <li><a href="../Page 5/about.html">About &amp; Advisors</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Head Office</h4>
+          <ul class="footer-links">
+            <li>SCO 45, Sector 17, Chandigarh, India 160017</li>
+            <li><a href="tel:+911724567890">+91 172 456 7890</a></li>
+            <li><a href="mailto:hello@propnexus.in">hello@propnexus.in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-wordmark-wrap"><div class="footer-oversized-wordmark">PROPNEXUS</div></div>
+      <div class="footer-bottom"><div>&copy; 2026 PropNexus India Pvt. Ltd. All rights reserved. RERA Registered.</div></div>
+    </div>
+  </footer>
+
+  <!-- Article Modal -->
+  <div class="modal-overlay" id="articleModal" onclick="handleArticleBackdrop(event)">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="closeArticleModal()">&times;</button>
+      <span class="font-mono-eyebrow" id="articleMeta">July 28, 2026 · Market Reports</span>
+      <h3 style="font-family: var(--font-serif); font-size: 1.85rem; margin-bottom: 1.25rem;" id="articleTitle">Market Report</h3>
+      <img id="articleImg" src="" style="width: 100%; height: 260px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem;" alt="Article" />
+      <div style="color: var(--color-ink-700); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2rem;" id="articleContent">
+        Full research paper and statistical findings are curated by PropNexus Private Intelligence Desk. Contact our advisory partners for full dataset exports.
+      </div>
+      <a href="../Page 7/contact.html" class="pill-btn pill-btn-black" style="width: 100%;">Discuss With Research Partner →</a>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
+        const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(ScrollTrigger);
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('siteHeader');
+        if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+      }, { passive: true });
+
+      if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
+        gsap.fromTo('.blog-row', { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, scrollTrigger: { trigger: '#blogListContainer', start: 'top 82%' } });
+      }
+    });
+
+    function filterBlogPosts(category, btn) {
+      document.querySelectorAll('.category-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.blog-row').forEach(row => {
+        const cat = row.getAttribute('data-category');
+        if (category === 'all' || cat === category) {
+          row.style.display = 'grid';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    function openArticleModal(title, meta, excerpt, img) {
+      document.getElementById('articleTitle').textContent = title;
+      document.getElementById('articleMeta').textContent = meta;
+      document.getElementById('articleContent').textContent = `${excerpt} PropNexus Intelligence tracks sovereign wealth inflows, micro-market absorption velocity, and prime residential pricing across Chandigarh, NCR, Mumbai, and Bengaluru.`;
+      document.getElementById('articleImg').src = img;
+      document.getElementById('articleModal').classList.add('open');
+    }
+    function closeArticleModal() { document.getElementById('articleModal').classList.remove('open'); }
+    function handleArticleBackdrop(e) { if (e.target.id === 'articleModal') closeArticleModal(); }
+  </script>
+</body>
+</html>

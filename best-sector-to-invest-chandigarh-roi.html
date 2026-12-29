@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Which Chandigarh Sector Gives the Best ROI in 2026? | PropNexus</title>
+  <meta name="description" content="We compared appreciation, rent yield, and liquidity across Chandigarh's top sectors — here's which ones actually deliver ROI in 2026." />
+  <link rel="canonical" href="https://propnexus.in/blog/best-sector-to-invest-chandigarh-roi" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://propnexus.in/blog/best-sector-to-invest-chandigarh-roi" />
+  <meta property="og:title" content="Which Chandigarh Sector Gives the Best ROI in 2026? | PropNexus" />
+  <meta property="og:description" content="We compared appreciation, rent yield, and liquidity across Chandigarh's top sectors — here's which ones actually deliver ROI in 2026." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="PropNexus" />
+  <meta property="article:published_time" content="2026-08-11T09:00:00+05:30" />
+  <meta property="article:modified_time" content="2026-08-11T09:00:00+05:30" />
+  <meta property="article:section" content="Buying Tips" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP 3.12, ScrollTrigger, & Lenis Smooth Inertia Scrolling -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js"></script>
+
+  <style>
+    /* Lenis Smooth Scroll */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    :root {
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+
+      --color-bone: #f7f6f2;
+      --color-bone-dark: #eeebe3;
+      --color-bone-card: #f2efe7;
+      --color-ink-900: #0d0f12;
+      --color-ink-800: #16181d;
+      --color-ink-700: #232730;
+      --color-ink-600: #424754;
+      --color-ink-400: #7b8190;
+      --color-ink-300: #a5abb8;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --hairline-light: rgba(13, 15, 18, 0.12);
+      --hairline-dark: rgba(255, 255, 255, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; background-color: var(--color-bone); color: var(--color-ink-900); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { overflow-x: hidden; min-height: 100vh; line-height: 1.6; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; outline: none; }
+
+    .container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 2rem; }
+    .container-wide { width: 100%; max-width: 1520px; margin: 0 auto; padding: 0 2rem; }
+    .container-article { width: 100%; max-width: 840px; margin: 0 auto; padding: 0 1.75rem; }
+
+    .font-mono-eyebrow { font-family: var(--font-mono); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; color: var(--color-ink-400); display: inline-block; margin-bottom: 1.25rem; }
+    .font-mono-eyebrow.dark { color: rgba(255, 255, 255, 0.65); }
+
+    .two-tone-heading { font-family: var(--font-serif); font-size: clamp(2.4rem, 4.5vw, 4.2rem); line-height: 1.08; letter-spacing: -0.025em; }
+    .two-tone-heading .solid { color: var(--color-ink-900); font-weight: 500; }
+    .two-tone-heading .muted { color: var(--color-ink-400); font-style: italic; font-weight: 300; }
+
+    .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.85rem 1.85rem; border-radius: 9999px; font-size: 0.92rem; font-weight: 600; transition: transform 300ms var(--ease-out-expo), background-color 250ms ease, box-shadow 300ms ease; will-change: transform; }
+    .pill-btn-black { background-color: var(--color-ink-900); color: #ffffff; box-shadow: 0 4px 16px rgba(13, 15, 18, 0.18); }
+    .pill-btn-black:hover { background-color: #2a2e38; transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 28px rgba(13, 15, 18, 0.28); }
+    .pill-btn-white { background-color: #ffffff; color: var(--color-ink-900); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12); }
+    .pill-btn-white:hover { background-color: var(--color-bone); transform: translateY(-2px) scale(1.02); }
+    .pill-btn-outline { border: 1px solid var(--hairline-light); color: var(--color-ink-900); background-color: transparent; }
+    .pill-btn-outline:hover { background-color: var(--color-ink-900); color: #ffffff; transform: translateY(-2px); }
+
+    /* Sticky Nav */
+    .site-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 1.2rem 0; transition: all 350ms var(--ease-out-expo); animation: headerSlideDown 0.8s var(--ease-out-expo) forwards; background: linear-gradient(180deg, rgba(11, 12, 14, 0.7) 0%, rgba(11, 12, 14, 0.25) 75%, transparent 100%); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    @keyframes headerSlideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .site-header.scrolled { background: rgba(247, 246, 242, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--hairline-light); padding: 0.85rem 0; box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .brand-logo { font-family: var(--font-sans); font-style: normal; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.04em; color: #ffffff; display: inline-flex; align-items: center; gap: 2px; transition: color 250ms ease; }
+    .brand-logo .dot { width: 5px; height: 5px; border-radius: 50%; background-color: #ffffff; display: inline-block; margin-top: 0.15rem; transition: background 250ms ease; }
+    .site-header.scrolled .brand-logo { color: var(--color-ink-900); }
+    .site-header.scrolled .brand-logo .dot { background-color: var(--color-ink-900); }
+    .nav-menu { display: flex; align-items: center; gap: 2.25rem; list-style: none; }
+    .nav-item a { font-size: 0.95rem; font-weight: 600; color: rgba(255, 255, 255, 0.92); position: relative; padding: 0.25rem 0; transition: color 200ms ease; text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
+    .nav-item a:hover, .nav-item.active a { color: #ffffff; }
+    .nav-item.active a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background-color: #ffffff; box-shadow: 0 0 6px rgba(255,255,255,0.5); }
+    .site-header.scrolled .nav-item a { color: var(--color-ink-700); font-weight: 500; text-shadow: none; }
+    .site-header.scrolled .nav-item a:hover, .site-header.scrolled .nav-item.active a { color: var(--color-ink-900); font-weight: 600; }
+    .site-header.scrolled .nav-item.active a::after { background-color: var(--color-ink-900); box-shadow: none; }
+    .site-header .nav-actions .pill-btn-black { background-color: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(8px); transition: all 250ms ease; }
+    .site-header .nav-actions .pill-btn-black:hover { background-color: #ffffff; color: var(--color-ink-900); }
+    .site-header.scrolled .nav-actions .pill-btn-black { background-color: var(--color-ink-900); color: #ffffff; border: 1px solid transparent; }
+    .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; padding: 0.5rem; }
+    .mobile-menu-btn span { display: block; width: 22px; height: 2px; background-color: #ffffff; transition: all 250ms ease; }
+    .site-header.scrolled .mobile-menu-btn span { background-color: var(--color-ink-900); }
+
+    /* Post Header / Shell */
+    .post-header-section { padding-top: 8.5rem; padding-bottom: 2.5rem; background-color: var(--color-bone); }
+    .post-breadcrumb { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--color-ink-400); margin-bottom: 1.5rem; transition: color 200ms ease; }
+    .post-breadcrumb a:hover { color: var(--color-ink-900); }
+    .post-meta-badge { font-family: var(--font-mono); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-ink-400); margin-bottom: 1rem; display: block; }
+    .post-title { font-family: var(--font-serif); font-size: clamp(2.3rem, 4.4vw, 3.8rem); line-height: 1.12; font-weight: 500; letter-spacing: -0.025em; color: var(--color-ink-900); margin-bottom: 1.5rem; }
+    .post-intro-lead { font-size: clamp(1.15rem, 1.6vw, 1.32rem); line-height: 1.65; color: var(--color-ink-600); margin-bottom: 2.25rem; font-weight: 400; max-width: 780px; }
+    .post-author-row { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--hairline-light); border-bottom: 1px solid var(--hairline-light); padding: 1.15rem 0; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+    .author-info { display: flex; align-items: center; gap: 0.9rem; }
+    .author-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--color-ink-900); color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem; }
+    .author-text h4 { font-size: 0.92rem; font-weight: 700; color: var(--color-ink-900); line-height: 1.2; }
+    .author-text p { font-size: 0.8rem; color: var(--color-ink-400); font-family: var(--font-mono); }
+    .post-read-stats { display: flex; align-items: center; gap: 1.5rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-ink-400); }
+
+    /* Post Hero Image */
+    .post-hero-media-wrap { margin-top: 2rem; margin-bottom: 4rem; }
+    .post-hero-media { width: 100%; aspect-ratio: 21/9; min-height: 380px; max-height: 560px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 45px rgba(13,15,18,0.08); position: relative; background: var(--color-bone-card); }
+    .post-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; transition: transform 1.2s var(--ease-out-expo); }
+    .post-hero-caption { font-size: 0.85rem; color: var(--color-ink-400); margin-top: 0.85rem; text-align: center; font-style: italic; }
+
+    /* Key Metric Highlight Strip */
+    .metric-strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 2rem; background: #ffffff; border-radius: 16px; border: 1px solid var(--hairline-light); box-shadow: 0 10px 30px rgba(13,15,18,0.04); margin-bottom: 3.5rem; }
+    .metric-item { text-align: center; }
+    .metric-value { font-family: var(--font-mono); font-size: clamp(1.8rem, 2.8vw, 2.5rem); font-weight: 700; color: var(--color-ink-900); line-height: 1.1; margin-bottom: 0.35rem; }
+    .metric-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em; font-family: var(--font-mono); color: var(--color-ink-400); }
+
+    /* Post Content Typography */
+    .article-body { color: var(--color-ink-700); font-size: 1.08rem; line-height: 1.78; padding-bottom: 5rem; }
+    .article-body h2 { font-family: var(--font-serif); font-size: clamp(1.85rem, 2.6vw, 2.35rem); line-height: 1.22; font-weight: 500; color: var(--color-ink-900); margin-top: 3.5rem; margin-bottom: 1.35rem; letter-spacing: -0.02em; }
+    .article-body h2:first-of-type { margin-top: 0; }
+    .article-body p { margin-bottom: 1.65rem; }
+    .article-body strong { color: var(--color-ink-900); font-weight: 700; }
+
+    /* Ranking Table */
+    .table-container { width: 100%; overflow-x: auto; margin: 2rem 0 2.5rem; border-radius: 16px; border: 1px solid var(--hairline-light); background: #ffffff; box-shadow: 0 10px 30px rgba(13,15,18,0.03); }
+    .roi-table { width: 100%; border-collapse: collapse; text-align: left; min-width: 620px; }
+    .roi-table th { background: var(--color-bone-card); font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; color: var(--color-ink-900); padding: 1.15rem 1.25rem; border-bottom: 1px solid var(--hairline-light); }
+    .roi-table td { padding: 1.15rem 1.25rem; font-size: 0.98rem; color: var(--color-ink-700); border-bottom: 1px solid rgba(13,15,18,0.06); vertical-align: middle; }
+    .roi-table tbody tr:last-child td { border-bottom: none; }
+    .roi-table tbody tr:hover { background-color: rgba(247, 246, 242, 0.75); }
+    .rank-badge { width: 28px; height: 28px; border-radius: 50%; background: var(--color-ink-900); color: #ffffff; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+    .sector-name-cell { font-family: var(--font-serif); font-weight: 600; font-size: 1.12rem; color: var(--color-ink-900); }
+    .roi-pill { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .roi-pill.highest { background: #16181d; color: #ffffff; }
+    .roi-pill.high { background: var(--color-bone-dark); color: var(--color-ink-900); border: 1px solid var(--hairline-light); }
+    .roi-pill.above-avg { background: transparent; color: var(--color-ink-700); border: 1px solid var(--hairline-light); }
+
+    /* Styled Callout Box */
+    .callout-box { background: linear-gradient(135deg, #16181d 0%, #0d0f12 100%); color: #ffffff; border-radius: 20px; padding: 2.5rem; margin: 3rem 0; box-shadow: 0 16px 40px rgba(13,15,18,0.14); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 1.25rem; }
+    .callout-box-title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 500; color: #ffffff; }
+    .callout-box-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .callout-box-text { font-size: 1.05rem; color: rgba(255,255,255,0.82); max-width: 480px; line-height: 1.6; }
+
+    /* Bulleted List */
+    .article-bullet-list { list-style: none; margin: 1.5rem 0 2.25rem; padding-left: 0; display: flex; flex-direction: column; gap: 1rem; }
+    .article-bullet-list li { position: relative; padding-left: 1.85rem; line-height: 1.65; color: var(--color-ink-700); }
+    .article-bullet-list li::before { content: ""; position: absolute; left: 0; top: 0.65rem; width: 7px; height: 7px; border-radius: 50%; background-color: var(--color-ink-900); }
+
+    /* FAQ Section */
+    .faq-wrapper-card { background-color: var(--color-bone-card); border: 1px solid var(--hairline-light); border-radius: 24px; padding: 3.25rem 3rem; margin: 4.5rem 0 3.5rem; box-shadow: 0 12px 36px rgba(13,15,18,0.03); }
+    .faq-eyebrow { font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-ink-400); margin-bottom: 0.6rem; display: block; font-weight: 600; }
+    .faq-title { font-family: var(--font-serif); font-size: clamp(2rem, 3vw, 2.6rem); font-weight: 500; color: var(--color-ink-900); margin-bottom: 2rem; letter-spacing: -0.02em; }
+    .faq-accordion-group { display: flex; flex-direction: column; gap: 1rem; }
+    .faq-item { background: #ffffff; border: 1px solid var(--hairline-light); border-radius: 14px; overflow: hidden; transition: border-color 200ms ease, box-shadow 200ms ease; }
+    .faq-item[open] { border-color: rgba(13,15,18,0.25); box-shadow: 0 6px 20px rgba(13,15,18,0.04); }
+    .faq-question { padding: 1.35rem 1.65rem; font-weight: 700; color: var(--color-ink-900); font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; list-style: none; user-select: none; transition: color 200ms ease; }
+    .faq-question::-webkit-details-marker { display: none; }
+    .faq-question:hover { color: #000000; }
+    .faq-toggle-icon { width: 26px; height: 26px; border-radius: 50%; background: var(--color-bone); border: 1px solid var(--hairline-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1rem; font-weight: 400; transition: transform 300ms var(--ease-out-expo), background-color 200ms ease; }
+    .faq-item[open] .faq-toggle-icon { transform: rotate(45deg); background-color: var(--color-ink-900); color: #ffffff; border-color: var(--color-ink-900); }
+    .faq-answer { padding: 0 1.65rem 1.45rem 1.65rem; color: var(--color-ink-600); font-size: 1rem; line-height: 1.7; border-top: 1px solid rgba(13,15,18,0.06); padding-top: 1rem; }
+
+    /* Related Reports */
+    .related-reports-card { border-top: 1px solid var(--hairline-light); border-bottom: 1px solid var(--hairline-light); padding: 2.75rem 0; margin: 3.5rem 0 2rem; }
+    .related-reports-eyebrow { font-family: var(--font-mono); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-ink-400); margin-bottom: 1.25rem; font-weight: 600; display: block; }
+    .related-reports-list { list-style: none; display: flex; flex-direction: column; gap: 0.95rem; }
+    .related-report-link { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--color-ink-600); font-size: 0.96rem; transition: color 200ms ease, transform 200ms ease; }
+    .related-report-link::before { content: "→"; font-family: var(--font-mono); font-size: 0.9rem; color: var(--color-ink-400); transition: transform 200ms ease, color 200ms ease; }
+    .related-report-link:hover { color: var(--color-ink-900); transform: translateX(3px); }
+    .related-report-link:hover::before { color: var(--color-ink-900); }
+
+    /* Bottom Disclaimer */
+    .article-disclaimer { font-size: 0.85rem; color: var(--color-ink-400); font-style: italic; line-height: 1.65; margin-top: 1.5rem; padding-top: 1.25rem; }
+
+    /* Article Share / Navigation Bar */
+    .article-bottom-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--hairline-light); flex-wrap: wrap; gap: 1rem; }
+
+    /* Footer */
+    .site-footer { background-color: var(--color-ink-900); color: #ffffff; padding: 7rem 0 3rem; }
+    .footer-grid-top { display: grid; grid-template-columns: 1.6fr 1.1fr 1.1fr; gap: 4rem; margin-bottom: 6rem; }
+    .footer-brand h2 { font-family: var(--font-serif); font-style: italic; font-size: 2.2rem; margin-bottom: 1.25rem; }
+    .footer-col h4 { font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(255,255,255,0.45); margin-bottom: 1.75rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+    .footer-links a { color: rgba(255,255,255,0.8); font-size: 0.95rem; }
+    .footer-wordmark-wrap { border-top: 1px solid var(--hairline-dark); border-bottom: 1px solid var(--hairline-dark); padding: 4rem 0; text-align: center; margin-bottom: 3rem; }
+    .footer-oversized-wordmark { font-family: var(--font-serif); font-size: clamp(3.5rem, 12.5vw, 12rem); font-weight: 700; color: rgba(255,255,255,0.12); text-transform: uppercase; user-select: none; }
+    .footer-bottom { display: flex; justify-content: space-between; color: rgba(255,255,255,0.45); font-size: 0.85rem; flex-wrap: wrap; gap: 1rem; }
+
+    @media (max-width: 1024px) {
+      .footer-grid-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-menu { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .footer-grid-top { grid-template-columns: 1fr; }
+      .metric-strip-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+      .faq-wrapper-card { padding: 2rem 1.5rem; }
+      .post-author-row { flex-direction: column; align-items: flex-start; }
+      .callout-box-content { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. STICKY NAV -->
+  <header id="siteHeader" class="site-header">
+    <div class="container-wide">
+      <div class="nav-inner">
+        <a href="../Page 1.html" class="brand-logo" aria-label="PropNexus Home">PropNexus<span class="dot"></span></a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-menu">
+            <li class="nav-item"><a href="../Page 1.html">Home</a></li>
+            <li class="nav-item"><a href="../Page 2/buy.html">Buy</a></li>
+            <li class="nav-item"><a href="../Page 3/sell.html">Sell</a></li>
+            <li class="nav-item"><a href="../Page 4/rent.html">Rent</a></li>
+            <li class="nav-item"><a href="../Page 5/about.html">About &amp; Agents</a></li>
+            <li class="nav-item active"><a href="blog.html">Blog</a></li>
+            <li class="nav-item"><a href="../Page 7/contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <a href="../Page 7/contact.html" class="pill-btn pill-btn-black">Inquire</a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Mobile Menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. ARTICLE HEADER SECTION -->
+    <section class="post-header-section">
+      <div class="container-article">
+        <a href="blog.html" class="post-breadcrumb">
+          <span>← Back to Blog &amp; Buying Tips</span>
+        </a>
+        <span class="post-meta-badge">Buying Tips</span>
+        <h1 class="post-title">Which Chandigarh Sector Gives the Best ROI in 2026?</h1>
+        <p class="post-intro-lead">We compared appreciation, rent yield, and liquidity across Chandigarh's top sectors — here's which ones actually deliver ROI in 2026.</p>
+        
+        <div class="post-author-row">
+          <div class="author-info">
+            <div class="author-avatar">PN</div>
+            <div class="author-text">
+              <h4>PropNexus Intelligence Desk</h4>
+              <p>Special Research &amp; Advisory Division</p>
+            </div>
+          </div>
+          <div class="post-read-stats">
+            <span>Published: August 11, 2026</span>
+            <span>·</span>
+            <span>Last Updated: August 11, 2026</span>
+            <span>·</span>
+            <span>7 Min Read</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. HERO IMAGE -->
+      <div class="container">
+        <div class="post-hero-media-wrap">
+          <div class="post-hero-media">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=85" alt="Which Chandigarh Sector Gives the Best ROI in 2026 — Residential Sectors and Estates" />
+          </div>
+          <p class="post-hero-caption">Aerial and street-level spatial index mapping capital appreciation and rental yield profiles across Chandigarh sectors.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ARTICLE BODY -->
+    <article class="article-body">
+      <div class="container-article">
+
+        <!-- Macro Stats Strip -->
+        <div class="metric-strip-grid">
+          <div class="metric-item">
+            <div class="metric-value">Sector 20</div>
+            <div class="metric-label">#1 Overall ROI Ranking</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">40 / 30 / 30</div>
+            <div class="metric-label">Appreciation / Yield / Liquidity</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">2024–2026</div>
+            <div class="metric-label">Verified Data Window</div>
+          </div>
+        </div>
+
+        <!-- Executive intro paragraph -->
+        <p>Sector 22 gets recommended reflexively in almost every "where to buy in Chandigarh" conversation — central, established, instantly recognizable. It's also, by our index, one of the weaker ROI picks in the city right now. Liquidity is strong, but appreciation has flattened as the sector reaches full build-out, and yield compression has set in as rents plateau against still-rising entry prices. The sectors actually delivering ROI this cycle are less reflexive answers, and that's the point of this report.</p>
+
+        <!-- Section: How We Ranked Sectors -->
+        <h2>How We Ranked Sectors (Methodology)</h2>
+        <p>The PropNexus Intelligence sector-ROI model weights three factors: <strong>capital appreciation (40%)</strong>, <strong>rental yield (30%)</strong>, and <strong>liquidity — measured as average time-to-resale (30%)</strong>. Each sector is scored across all three and blended into a single ROI index. This isn't a popularity ranking or a "best places to live" list — a sector can be an excellent place to live and a mediocre investment, and vice versa. Data window: <strong>January 2024 – August 2026</strong>, drawn from PropNexus's advisory transaction pipeline cross-referenced against UT Estate Office registration and auction results.</p>
+        <p>A limitation worth stating upfront: some of the newer sectors in our rankings have a smaller transaction sample than established ones like Sector 17 or Sector 22, so their scores carry a wider margin than sectors with a longer trading history. We flag this per sector below rather than presenting every score with false precision.</p>
+
+        <!-- Section: Top 5 Sectors by 2026 ROI -->
+        <h2>Top 5 Sectors by 2026 ROI</h2>
+        
+        <div class="table-container">
+          <table class="roi-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Sector</th>
+                <th>Appreciation Trend</th>
+                <th>Rental Yield</th>
+                <th>Liquidity (Avg. Resale Time)</th>
+                <th>ROI Index</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="rank-badge">1</span></td>
+                <td class="sector-name-cell">Sector 20</td>
+                <td>Strong, still climbing</td>
+                <td>Above-average</td>
+                <td>Fast</td>
+                <td><span class="roi-pill highest">Highest</span></td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge">2</span></td>
+                <td class="sector-name-cell">Sector 41</td>
+                <td>Strong</td>
+                <td>Above-average</td>
+                <td>Fast</td>
+                <td><span class="roi-pill high">High</span></td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge">3</span></td>
+                <td class="sector-name-cell">Sector 49</td>
+                <td>Moderate-strong</td>
+                <td>Strong</td>
+                <td>Moderate</td>
+                <td><span class="roi-pill high">High</span></td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge">4</span></td>
+                <td class="sector-name-cell">Sector 33</td>
+                <td>Moderate</td>
+                <td>Strong</td>
+                <td>Moderate</td>
+                <td><span class="roi-pill above-avg">Above-average</span></td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge">5</span></td>
+                <td class="sector-name-cell">Sector 21</td>
+                <td>Moderate</td>
+                <td>Average</td>
+                <td>Fast</td>
+                <td><span class="roi-pill above-avg">Above-average</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Sector 20 leads this cycle largely on the back of proximity to institutional and healthcare-adjacent employment growth, which has kept both appreciation and rental demand moving in the same direction — a combination that's harder to find than either factor alone. Sector 41 and Sector 33 benefit from IT-corridor proximity without yet carrying the price premium that comes once a sector is fully "discovered."</p>
+
+        <!-- Callout Box -->
+        <div class="callout-box">
+          <div class="callout-box-title">Personalized Sector Shortlist</div>
+          <div class="callout-box-content">
+            <div class="callout-box-text">
+              Not sure which of these fits your budget and timeline? — we'll run your specific numbers against the index, free.
+            </div>
+            <a href="../Page 7/contact.html" class="pill-btn pill-btn-white">Get a sector-fit shortlist from PropNexus →</a>
+          </div>
+        </div>
+
+        <!-- Section: Which Chandigarh Sector Is Most Expensive? -->
+        <h2>Which Chandigarh Sector Is Most Expensive?</h2>
+        <p>By price per square yard, <strong>Sector 8 and Sector 9</strong> remain the city's most expensive residential addresses, followed closely by Sector 17's residential pockets. This is a separate question from ROI, though — these sectors carry a scarcity premium tied to their established, low-turnover character rather than active appreciation momentum. They're a different kind of buy: capital preservation and prestige, not the highest-growth pick on this list.</p>
+
+        <!-- Section: Which Sector Is Best for Families? -->
+        <h2>Which Sector Is Best for Families?</h2>
+        <p><strong>Sector 40</strong> consistently comes up as the strongest family-oriented pick in our advisory conversations — mature schools, low-traffic interior roads, and a market that's fully built out, which means fewer construction-related disruptions than sectors still in active development. It scores moderately rather than top-tier on pure ROI, which is a reminder that "best for families" and "best ROI" are frequently different sectors, and buyers should be honest with themselves about which one they're actually optimizing for.</p>
+
+        <!-- Section: Sectors to Avoid Right Now and Why -->
+        <h2>Sectors to Avoid Right Now and Why</h2>
+        <ul class="article-bullet-list">
+          <li><strong>Newer peripheral sectors still awaiting planned infrastructure</strong> (road widening, civic amenity build-out) — appreciation here is a bet on infrastructure timelines that have historically slipped, and liquidity is weak until that infrastructure actually lands.</li>
+          <li><strong>Sectors showing early signs of oversupply</strong> from concentrated new construction in a short window — when too much comparable inventory lists at once, resale time stretches and negotiating leverage shifts hard toward buyers, which is bad news if you're the one holding the asset.</li>
+          <li><strong>Sectors trading purely on reputation rather than current fundamentals</strong> — Sector 22 (discussed above) is the clearest example this cycle: strong liquidity, but appreciation and yield have both cooled.</li>
+        </ul>
+
+        <!-- Section: Frequently Asked Questions -->
+        <section class="faq-wrapper-card" aria-label="Frequently Asked Questions">
+          <span class="faq-eyebrow">Direct Clarifications</span>
+          <h2 class="faq-title">Frequently Asked Questions</h2>
+          
+          <div class="faq-accordion-group">
+            <details class="faq-item" open>
+              <summary class="faq-question">
+                <span>Which Chandigarh sector gives the best ROI in 2026?</span>
+                <span class="faq-toggle-icon">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Sector 20 leads the PropNexus Intelligence ROI index this cycle, driven by strong appreciation and rental yield moving together — followed by Sector 41 and Sector 49.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>Which Chandigarh sector is most expensive?</span>
+                <span class="faq-toggle-icon">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Sector 8 and Sector 9 carry the highest price per square yard, though this reflects scarcity and prestige rather than current growth momentum.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>Which sector is best for families?</span>
+                <span class="faq-toggle-icon">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Sector 40 is the strongest family-oriented pick in our advisory conversations, prioritizing schools and a fully built-out, low-disruption environment over peak ROI.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>Is Sector 22 still a good investment?</span>
+                <span class="faq-toggle-icon">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>It remains a strong, liquid market, but our index shows appreciation and yield have both flattened as the sector reaches full build-out — it's a safer hold than a high-growth pick right now.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>How often is this ranking updated?</span>
+                <span class="faq-toggle-icon">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Biannually, alongside the rest of the PropNexus Intelligence Index, using a rolling data window.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Section: Related Reports -->
+        <div class="related-reports-card">
+          <span class="related-reports-eyebrow">Related Reports</span>
+          <ul class="related-reports-list">
+            <li><a href="blog-post.html" class="related-report-link">Chandigarh &amp; Tri-City H1 2026 Luxury Real Estate Index</a></li>
+            <li><a href="#" class="related-report-link">Navigating Off-Market Acquisitions: The Discretion Playbook</a></li>
+            <li><a href="#" class="related-report-link">Private Banking &amp; High-Value Escrows in Indian Real Estate</a></li>
+          </ul>
+        </div>
+
+        <!-- Section: Disclaimer -->
+        <p class="article-disclaimer">This report is published by PropNexus Intelligence for informational purposes and does not constitute financial or investment advice. Rankings reflect the internal methodology described above (Jan 2024–Aug 2026 data window) and are reviewed biannually.</p>
+
+        <!-- Navigation Actions -->
+        <div class="article-bottom-actions">
+          <a href="blog.html" class="pill-btn pill-btn-outline">← Back to All Articles</a>
+          <a href="../Page 7/contact.html" class="pill-btn pill-btn-black">Request Sector Due Diligence →</a>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- 5. FOOTER -->
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-grid-top">
+        <div class="footer-brand"><h2>PropNexus<span style="color:#ffffff;">.</span></h2><p>India's foremost private real estate advisory and intelligence network.</p></div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../Page 1.html#portfolio">All Residences</a></li>
+            <li><a href="../Page 2/buy.html">Buy Properties</a></li>
+            <li><a href="../Page 3/sell.html">Sell Your Property</a></li>
+            <li><a href="../Page 4/rent.html">Rent Luxury Homes</a></li>
+            <li><a href="../Page 5/about.html">About &amp; Advisors</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Head Office</h4>
+          <ul class="footer-links">
+            <li>SCO 45, Sector 17, Chandigarh, India 160017</li>
+            <li><a href="tel:+911724567890">+91 172 456 7890</a></li>
+            <li><a href="mailto:hello@propnexus.in">hello@propnexus.in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-wordmark-wrap"><div class="footer-oversized-wordmark">PROPNEXUS</div></div>
+      <div class="footer-bottom"><div>&copy; 2026 PropNexus India Pvt. Ltd. All rights reserved. RERA Registered.</div></div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
+        const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(ScrollTrigger);
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('siteHeader');
+        if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+      }, { passive: true });
+
+      // Animate Hero Image and Content
+      if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
+        gsap.from('.post-hero-media img', {
+          scale: 1.08,
+          duration: 1.6,
+          ease: 'power2.out'
+        });
+      }
+
+      // Smooth Accordion Behavior
+      const faqDetails = document.querySelectorAll('.faq-item');
+      faqDetails.forEach(detail => {
+        detail.addEventListener('toggle', () => {
+          if (detail.open) {
+            faqDetails.forEach(other => {
+              if (other !== detail && other.open) other.open = false;
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

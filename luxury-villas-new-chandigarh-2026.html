@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inside New Chandigarh's Luxury Villas: What ₹1.5Cr+ Actually Buys | PropNexus</title>
+  <meta name="description" content="A first-hand look at New Chandigarh's luxury villa segment — layouts, builders, and what justifies the premium in 2026." />
+  <link rel="canonical" href="https://propnexus.in/blog/luxury-villas-new-chandigarh-2026" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://propnexus.in/blog/luxury-villas-new-chandigarh-2026" />
+  <meta property="og:title" content="Inside New Chandigarh's Luxury Villas: What ₹1.5Cr+ Actually Buys | PropNexus" />
+  <meta property="og:description" content="A first-hand look at New Chandigarh's luxury villa segment — layouts, builders, and what justifies the premium in 2026." />
+  <meta property="og:image" content="../assets/images/new-chandigarh-luxury-villas-2026.jpg" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="PropNexus" />
+  <meta property="article:published_time" content="2026-10-20T09:00:00+05:30" />
+  <meta property="article:modified_time" content="2026-10-20T09:00:00+05:30" />
+  <meta property="article:section" content="Market Reports" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP 3.12, ScrollTrigger, & Lenis Smooth Inertia Scrolling -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js"></script>
+
+  <style>
+    /* Lenis Smooth Scroll */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    :root {
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+
+      --color-bone: #f7f6f2;
+      --color-bone-dark: #eeebe3;
+      --color-bone-card: #f2efe7;
+      --color-ink-900: #0d0f12;
+      --color-ink-800: #16181d;
+      --color-ink-700: #232730;
+      --color-ink-600: #424754;
+      --color-ink-400: #7b8190;
+      --color-ink-300: #a5abb8;
+      --color-accent-amber: #c88a2e;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --hairline-light: rgba(13, 15, 18, 0.12);
+      --hairline-dark: rgba(255, 255, 255, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; background-color: var(--color-bone); color: var(--color-ink-900); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { overflow-x: hidden; min-height: 100vh; line-height: 1.6; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; outline: none; }
+
+    .container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 2rem; }
+    .container-wide { width: 100%; max-width: 1520px; margin: 0 auto; padding: 0 2rem; }
+    .container-article { width: 100%; max-width: 840px; margin: 0 auto; padding: 0 1.75rem; }
+
+    .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.85rem 1.85rem; border-radius: 9999px; font-size: 0.92rem; font-weight: 600; transition: transform 300ms var(--ease-out-expo), background-color 250ms ease, box-shadow 300ms ease; will-change: transform; }
+    .pill-btn-black { background-color: var(--color-ink-900); color: #ffffff; box-shadow: 0 4px 16px rgba(13, 15, 18, 0.18); }
+    .pill-btn-black:hover { background-color: #2a2e38; transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 28px rgba(13, 15, 18, 0.28); }
+    .pill-btn-outline { border: 1px solid var(--hairline-light); color: var(--color-ink-900); background-color: transparent; }
+    .pill-btn-outline:hover { background-color: var(--color-ink-900); color: #ffffff; transform: translateY(-2px); }
+
+    /* Sticky Nav */
+    .site-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 1.2rem 0; transition: all 350ms var(--ease-out-expo); animation: headerSlideDown 0.8s var(--ease-out-expo) forwards; background: linear-gradient(180deg, rgba(11, 12, 14, 0.7) 0%, rgba(11, 12, 14, 0.25) 75%, transparent 100%); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    @keyframes headerSlideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .site-header.scrolled { background: rgba(247, 246, 242, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--hairline-light); padding: 0.85rem 0; box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .brand-logo { font-family: var(--font-sans); font-style: normal; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.04em; color: #ffffff; display: inline-flex; align-items: center; gap: 2px; transition: color 250ms ease; }
+    .brand-logo .dot { width: 5px; height: 5px; border-radius: 50%; background-color: #ffffff; display: inline-block; margin-top: 0.15rem; transition: background 250ms ease; }
+    .site-header.scrolled .brand-logo { color: var(--color-ink-900); }
+    .site-header.scrolled .brand-logo .dot { background-color: var(--color-ink-900); }
+    .nav-menu { display: flex; align-items: center; gap: 2.25rem; list-style: none; }
+    .nav-item a { font-size: 0.95rem; font-weight: 600; color: rgba(255, 255, 255, 0.92); position: relative; padding: 0.25rem 0; transition: color 200ms ease; text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
+    .nav-item a:hover, .nav-item.active a { color: #ffffff; }
+    .nav-item.active a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background-color: #ffffff; box-shadow: 0 0 6px rgba(255,255,255,0.5); }
+    .site-header.scrolled .nav-item a { color: var(--color-ink-700); font-weight: 500; text-shadow: none; }
+    .site-header.scrolled .nav-item a:hover, .site-header.scrolled .nav-item.active a { color: var(--color-ink-900); font-weight: 600; }
+    .site-header.scrolled .nav-item.active a::after { background-color: var(--color-ink-900); box-shadow: none; }
+    .nav-actions { display: flex; align-items: center; gap: 1.25rem; }
+    .site-header.scrolled .pill-btn-black { background-color: var(--color-ink-900); color: #fff; }
+    .mobile-menu-btn { display: none; width: 44px; height: 44px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+    .mobile-menu-btn span { width: 22px; height: 2px; background-color: #ffffff; transition: all 250ms ease; }
+    .site-header.scrolled .mobile-menu-btn span { background-color: var(--color-ink-900); }
+
+    /* Post Header Section */
+    .post-header-section { padding-top: 130px; padding-bottom: 3.5rem; background-color: var(--color-bone); }
+    .post-breadcrumb { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-400); margin-bottom: 1.5rem; transition: color 200ms ease; }
+    .post-breadcrumb:hover { color: var(--color-ink-900); }
+    .post-meta-badge { display: inline-block; padding: 0.35rem 0.95rem; border-radius: 9999px; background: #e8e4da; color: var(--color-ink-800); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; margin-bottom: 1.25rem; }
+    .post-title { font-family: var(--font-serif); font-size: clamp(2.3rem, 4.8vw, 3.8rem); line-height: 1.12; letter-spacing: -0.025em; color: var(--color-ink-900); font-weight: 500; margin-bottom: 1.5rem; }
+    .post-intro-lead { font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.62; color: var(--color-ink-600); font-weight: 400; margin-bottom: 2rem; border-left: 2px solid var(--color-ink-900); padding-left: 1.25rem; }
+    .post-author-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--hairline-light); }
+    .author-info { display: flex; align-items: center; gap: 0.85rem; }
+    .author-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--color-ink-900); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; font-family: var(--font-mono); }
+    .author-text h4 { font-size: 0.95rem; font-weight: 700; color: var(--color-ink-900); line-height: 1.2; }
+    .author-text p { font-size: 0.8rem; color: var(--color-ink-400); font-family: var(--font-mono); }
+    .post-read-stats { display: flex; align-items: center; gap: 0.85rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-ink-400); letter-spacing: 0.05em; }
+
+    /* Post Hero Media */
+    .post-hero-media-wrap { margin-top: 2.5rem; margin-bottom: 4rem; }
+    .post-hero-media { width: 100%; aspect-ratio: 21/9; min-height: 380px; max-height: 560px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 45px rgba(13, 15, 18, 0.12); position: relative; background: var(--color-bone-card); }
+    .post-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; transition: transform 1.2s var(--ease-out-expo); }
+    .post-hero-caption { font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-ink-400); margin-top: 0.85rem; text-align: center; letter-spacing: 0.04em; }
+
+    /* Metrics Summary Strip */
+    .metric-strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3.5rem; padding: 1.75rem 2rem; background: var(--color-bone-card); border-radius: 16px; border: 1px solid var(--hairline-light); }
+    .metric-item { display: flex; flex-direction: column; gap: 0.25rem; }
+    .metric-val { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 600; color: var(--color-ink-900); line-height: 1.1; }
+    .metric-lbl { font-family: var(--font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-ink-400); }
+
+    /* Article Content Typography */
+    .article-content { font-size: 1.12rem; line-height: 1.82; color: var(--color-ink-700); }
+    .article-content h2 { font-family: var(--font-serif); font-size: clamp(1.75rem, 3.2vw, 2.35rem); color: var(--color-ink-900); font-weight: 500; margin-top: 3.5rem; margin-bottom: 1.25rem; letter-spacing: -0.02em; line-height: 1.25; }
+    .article-content h3 { font-family: var(--font-serif); font-size: 1.45rem; color: var(--color-ink-900); font-weight: 600; margin-top: 2.25rem; margin-bottom: 0.85rem; letter-spacing: -0.01em; }
+    .article-content p { margin-bottom: 1.65rem; }
+    .article-content p strong { color: var(--color-ink-900); font-weight: 600; }
+    .article-content ul, .article-content ol { margin-bottom: 2rem; padding-left: 1.5rem; }
+    .article-content li { margin-bottom: 0.85rem; }
+    .article-content a.content-link { color: var(--color-ink-900); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; transition: color 200ms ease; }
+    .article-content a.content-link:hover { color: var(--color-accent-amber); }
+
+    /* Builder Head-to-Head Comparison Cards */
+    .builder-comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; margin: 2.25rem 0 3.25rem; }
+    .builder-card { background: #ffffff; border: 1px solid var(--hairline-light); border-radius: 18px; padding: 2.25rem 2rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 250ms var(--ease-out-expo), box-shadow 250ms ease; }
+    .builder-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(13, 15, 18, 0.08); border-color: rgba(13, 15, 18, 0.25); }
+    .builder-badge { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; padding: 0.35rem 0.85rem; border-radius: 9999px; margin-bottom: 1rem; width: fit-content; }
+    .builder-badge.dlf { background: #eef2ff; color: #1e3a8a; }
+    .builder-badge.omaxe { background: #fef3c7; color: #92400e; }
+    .builder-card-title { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; color: var(--color-ink-900); margin-bottom: 0.75rem; line-height: 1.2; }
+    .builder-card-specs { list-style: none !important; padding-left: 0 !important; margin: 1.25rem 0 1.5rem !important; display: flex; flex-direction: column; gap: 0.65rem; border-top: 1px solid var(--hairline-light); border-bottom: 1px solid var(--hairline-light); padding: 1.25rem 0 !important; }
+    .builder-card-specs li { margin-bottom: 0 !important; font-size: 0.95rem; color: var(--color-ink-700); display: flex; justify-content: space-between; gap: 0.5rem; }
+    .builder-spec-label { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--color-ink-400); }
+    .builder-spec-value { font-weight: 600; color: var(--color-ink-900); text-align: right; }
+    .builder-card-desc { font-size: 1rem; color: var(--color-ink-600); line-height: 1.68; }
+
+    /* Villa Value Triangle Section */
+    .triangle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0 3rem; }
+    .triangle-card { background: var(--color-bone-card); border: 1px solid var(--hairline-light); border-radius: 16px; padding: 1.75rem 1.65rem; position: relative; }
+    .triangle-corner-tag { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 700; color: #9c6819; margin-bottom: 0.5rem; display: block; }
+    .triangle-card h3 { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600; color: var(--color-ink-900); margin-top: 0; margin-bottom: 0.75rem; }
+    .triangle-card p { font-size: 0.96rem; color: var(--color-ink-600); line-height: 1.65; margin-bottom: 0; }
+
+    /* Callout Advisory Card */
+    .post-callout-box { margin: 3.5rem 0; padding: 2.5rem 2.75rem; background: #ffffff; border: 1px solid var(--hairline-light); border-radius: 20px; box-shadow: 0 12px 36px rgba(0,0,0,0.05); position: relative; overflow: hidden; }
+    .post-callout-box::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--color-accent-amber); }
+    .callout-badge { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 700; color: var(--color-ink-400); margin-bottom: 0.85rem; }
+    .post-callout-box p { font-size: 1.18rem; color: var(--color-ink-900); line-height: 1.6; margin-bottom: 1.65rem; font-weight: 500; }
+    .post-callout-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* FAQ Section Accordion */
+    .faq-section { margin-top: 3.5rem; margin-bottom: 3rem; }
+    .faq-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .faq-item { background: #ffffff; border: 1px solid var(--hairline-light); border-radius: 14px; overflow: hidden; transition: border-color 200ms ease, box-shadow 200ms ease; }
+    .faq-item[open] { border-color: var(--color-ink-900); box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+    .faq-question { display: flex; align-items: center; justify-content: space-between; padding: 1.35rem 1.65rem; font-family: var(--font-serif); font-size: 1.18rem; font-weight: 600; color: var(--color-ink-900); cursor: pointer; list-style: none; user-select: none; transition: color 200ms ease; }
+    .faq-question::-webkit-details-marker { display: none; }
+    .faq-question:hover { color: var(--color-accent-amber); }
+    .faq-toggle-icon { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 400; color: var(--color-ink-400); transition: transform 250ms ease; display: inline-block; }
+    .faq-item[open] .faq-toggle-icon { transform: rotate(45deg); color: var(--color-ink-900); }
+    .faq-answer { padding: 0 1.65rem 1.45rem; font-size: 1.02rem; line-height: 1.75; color: var(--color-ink-600); border-top: 1px solid rgba(0,0,0,0.04); margin-top: 0.25rem; padding-top: 1rem; }
+
+    /* Related Reports */
+    .related-reports-card { margin-top: 4rem; padding: 2.25rem 2.5rem; background: var(--color-bone-card); border-radius: 18px; border: 1px solid var(--hairline-light); }
+    .related-reports-eyebrow { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-ink-400); font-weight: 700; margin-bottom: 1rem; display: block; }
+    .related-reports-list { list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 0.85rem; }
+    .related-report-link { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-serif); font-size: 1.15rem; font-weight: 500; color: var(--color-ink-900); transition: transform 200ms ease, color 200ms ease; }
+    .related-report-link:hover { color: var(--color-accent-amber); transform: translateX(4px); }
+    .related-report-link::before { content: '→'; font-family: var(--font-mono); font-size: 0.95rem; color: var(--color-ink-400); }
+
+    /* Disclaimer & Actions */
+    .article-disclaimer { margin-top: 2.5rem; font-size: 0.85rem; line-height: 1.65; color: var(--color-ink-400); font-style: italic; border-top: 1px solid var(--hairline-light); padding-top: 1.75rem; }
+    .article-bottom-actions { margin-top: 2.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; }
+
+    /* Footer */
+    .site-footer { background-color: var(--color-ink-900); color: #ffffff; padding: 4.5rem 0 2.5rem; margin-top: 6rem; border-top: 1px solid rgba(255,255,255,0.08); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3.5rem; margin-bottom: 4rem; }
+    .footer-brand h3 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.95rem; color: var(--color-ink-400); line-height: 1.7; max-width: 340px; }
+    .footer-col h4 { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-ink-400); margin-bottom: 1.25rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-links a { font-size: 0.92rem; color: rgba(255,255,255,0.7); transition: color 200ms ease; }
+    .footer-links a:hover { color: #ffffff; }
+    .footer-oversized-wordmark { font-family: var(--font-sans); font-size: clamp(3rem, 13vw, 11rem); font-weight: 900; letter-spacing: -0.05em; color: rgba(255, 255, 255, 0.04); text-align: center; line-height: 0.85; user-select: none; margin-bottom: 2rem; pointer-events: none; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.84rem; color: var(--color-ink-400); }
+
+    @media (max-width: 860px) {
+      .metric-strip-grid { grid-template-columns: 1fr; gap: 1rem; padding: 1.25rem 1.5rem; }
+      .builder-comparison-grid { grid-template-columns: 1fr; }
+      .triangle-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nav-menu { display: none; }
+      .mobile-menu-btn { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HEADER / NAVIGATION -->
+  <header class="site-header" id="siteHeader">
+    <div class="container-wide">
+      <div class="nav-inner">
+        <a href="../index.html" class="brand-logo">PropNexus<span class="dot"></span></a>
+        <nav>
+          <ul class="nav-menu">
+            <li class="nav-item"><a href="../index.html#portfolio">Residences</a></li>
+            <li class="nav-item"><a href="../buy.html">Buy</a></li>
+            <li class="nav-item"><a href="../sell.html">Sell</a></li>
+            <li class="nav-item"><a href="../rent.html">Rent</a></li>
+            <li class="nav-item active"><a href="../blog.html">Intelligence</a></li>
+            <li class="nav-item"><a href="../about.html">About</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <a href="../contact.html" class="pill-btn pill-btn-black">Inquire</a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Mobile Menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- 2. ARTICLE HEADER SECTION -->
+    <section class="post-header-section">
+      <div class="container-article">
+        <a href="../blog.html" class="post-breadcrumb">
+          <span>← Back to Blog &amp; Market Reports</span>
+        </a>
+        <span class="post-meta-badge">Market Reports</span>
+        <h1 class="post-title">Inside New Chandigarh's Luxury Villas: What ₹1.5Cr+ Actually Buys</h1>
+        <p class="post-intro-lead">
+          A first-hand look at New Chandigarh's luxury villa segment — layouts, builders, and what justifies the premium in 2026.
+        </p>
+
+        <div class="post-author-row">
+          <div class="author-info">
+            <div class="author-avatar">PN</div>
+            <div class="author-text">
+              <h4>PropNexus Private Wealth Desk</h4>
+              <p>Published: October 20, 2026 · Last Updated: October 20, 2026</p>
+            </div>
+          </div>
+          <div class="post-read-stats">
+            <span>⏱ 6 min read</span>
+            <span>·</span>
+            <span>Villa Architecture</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Image -->
+      <div class="container">
+        <div class="post-hero-media-wrap">
+          <div class="post-hero-media">
+            <img src="../assets/images/new-chandigarh-luxury-villas-2026.jpg" alt="Inside New Chandigarh's Luxury Villas: What ₹1.5Cr+ Actually Buys — Two-Floor Capped Modern Architecture" />
+          </div>
+          <p class="post-hero-caption">Contemporary low-rise villa architecture set against New Chandigarh's Shivalik foothill corridor with private gardens and two-floor planning caps.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ARTICLE BODY -->
+    <article class="article-content">
+      <div class="container-article">
+
+        <!-- Executive Lead -->
+        <p>
+          Walking through one of DLF's Hyde Park Bungalows on a recent visit, the thing that actually registers isn't the finishes — it's the ceiling height and the gap between houses. Construction here is capped at two floors, which sounds like a minor planning detail until you're standing in a township where nothing towers over you and the street doesn't feel like a corridor. That's a genuinely different feeling from a stacked apartment tower, and it's a meaningful part of what buyers are paying for here, well beyond the finishes photographed in the brochure.
+        </p>
+
+        <!-- Metric Summary Strip -->
+        <div class="metric-strip-grid">
+          <div class="metric-item">
+            <span class="metric-val">G+1 Only</span>
+            <span class="metric-lbl">Strict Low-Rise Planning Cap</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">1.8k – 5.8k</span>
+            <span class="metric-lbl">Villa Footprint Range (Sq Ft)</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">₹1.74 – 7.6Cr</span>
+            <span class="metric-lbl">2026 Secondary Asking Tier</span>
+          </div>
+        </div>
+
+        <!-- Section 1 -->
+        <h2>How Much Does a Villa Cost in New Chandigarh?</h2>
+        <p>
+          Pricing varies significantly by project and configuration, but at the ₹1.5Cr+ tier, two builders dominate the conversation:
+        </p>
+        <ul>
+          <li>
+            <strong>DLF Hyde Park Bungalows</strong> — 3 BHK villas, 1,884 sq ft, starting around <strong>₹1.74 crore</strong>. Part of the larger DLF Hyde Park Estate township, which also offers independent floors and plots from roughly ₹76 lakh to ₹6.5 crore depending on size.
+          </li>
+          <li>
+            <strong>Omaxe Mulberry Villas</strong> — 4 BHK duplex (G+1) villas in three configurations, 3,725 to 5,850 sq ft. New listings currently price these at roughly <strong>₹4.85–7.62 crore</strong>; the same floor plans originally launched years earlier in the ₹1.55–2.46 crore range, which tells you a lot about the appreciation this specific project has already delivered.
+          </li>
+        </ul>
+
+        <!-- Section 2: Builder Head-to-Head Comparison -->
+        <h2>Which Builder Offers the Best Villas?</h2>
+        <p>
+          There isn't a single "best" — the two projects are solving for different things. Below is how DLF Hyde Park and Omaxe Mulberry compare directly across footprint, secondary market depth, and appreciation:
+        </p>
+
+        <div class="builder-comparison-grid">
+          <!-- DLF Hyde Park Card -->
+          <div class="builder-card">
+            <div>
+              <span class="builder-badge dlf">DLF Hyde Park Bungalows</span>
+              <h3 class="builder-card-title">Township Depth &amp; Secondary Liquidity</h3>
+              <p class="builder-card-desc">
+                Smaller floor plans (1,884 sq ft) situated within a deeply established, mature master community. Offers hundreds of live resale and rental transactions annually, providing genuine secondary-market liquidity.
+              </p>
+            </div>
+            <ul class="builder-card-specs">
+              <li>
+                <span class="builder-spec-label">Typology</span>
+                <span class="builder-spec-value">3 BHK Low-Rise Villa</span>
+              </li>
+              <li>
+                <span class="builder-spec-label">Built-Up Area</span>
+                <span class="builder-spec-value">1,884 sq ft</span>
+              </li>
+              <li>
+                <span class="builder-spec-label">Current Pricing</span>
+                <span class="builder-spec-value">From ~₹1.74 Crore</span>
+              </li>
+              <li>
+                <span class="builder-spec-label">Secondary Market</span>
+                <span class="builder-spec-value" style="color: #1e3a8a;">Deep &amp; Active Volume</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Omaxe Mulberry Card -->
+          <div class="builder-card">
+            <div>
+              <span class="builder-badge omaxe">Omaxe Mulberry Villas</span>
+              <h3 class="builder-card-title">Expansive Duplexes &amp; Raw Appreciation</h3>
+              <p class="builder-card-desc">
+                Substantially larger floor plans (up to 5,850 sq ft G+1 duplex layouts). Has delivered powerful capital appreciation from early launch tiers, though the secondary trading pool is naturally thinner.
+              </p>
+            </div>
+            <ul class="builder-card-specs">
+              <li>
+                <span class="builder-spec-label">Typology</span>
+                <span class="builder-spec-value">4 BHK Duplex (G+1)</span>
+              </li>
+              <li>
+                <span class="builder-spec-label">Built-Up Area</span>
+                <span class="builder-spec-value">3,725 – 5,850 sq ft</span>
+              </li>
+              <li>
+                <span class="builder-spec-label">Current Pricing</span>
+                <span class="builder-spec-value">₹4.85 – 7.62 Crore</span>
+              </li>
+              <li>
+                <span class="builder-spec-label">Appreciation Base</span>
+                <span class="builder-spec-value" style="color: #92400e;">2.5x – 3.1x since Launch</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Section 3 -->
+        <h2>What Amenities Do Luxury Villas Actually Offer?</h2>
+        <p>
+          Specifics matter more than marketing language here. <strong>DLF Hyde Park Bungalows'</strong> amenity list includes a landscaped garden, indoor games room, CCTV coverage, a community hall, gymnasium, dedicated play area, rainwater harvesting, a clubhouse, tennis and badminton courts, table tennis, a senior citizens' park, a multi-purpose hall, and round-the-clock security with 24-hour backup electricity.
+        </p>
+        <p>
+          The broader Hyde Park Estate township also operates a large lifestyle club — reportedly spread over roughly 9,000 square yards — with a swimming pool, tennis, squash, and basketball courts, a gym, yoga and aerobics studio, a poolside café, spa, and banquet facilities, though access and inclusion can vary by specific sub-phase, so confirm exactly what a given villa's HOA covers before assuming Estate-wide amenities apply.
+        </p>
+        <p>
+          <strong>Omaxe Mulberry Villas'</strong> amenities lean toward 24-hour backup electricity, a clubhouse, and gated-community security, with the larger draw being unit size and layout rather than a comparably large shared clubhouse footprint.
+        </p>
+
+        <!-- Advisory Callout Box -->
+        <div class="post-callout-box">
+          <div class="callout-badge">Private Advisory Tour</div>
+          <p>Want to see the difference in person? We'll walk you through both projects back-to-back with verified title and resale histories.</p>
+          <div class="post-callout-actions">
+            <a href="../contact.html" class="pill-btn pill-btn-black">Book a private villa tour with PropNexus →</a>
+          </div>
+        </div>
+
+        <!-- Section 4: Value Triangle -->
+        <h2>Is the Premium Justified?</h2>
+        <p>
+          <strong>PropNexus's Villa Value Triangle</strong> is how we break this question down into actionable evaluation pillars:
+        </p>
+
+        <div class="triangle-grid">
+          <div class="triangle-card">
+            <span class="triangle-corner-tag">Pillar 1</span>
+            <h3>Land</h3>
+            <p>
+              Plot size and floor-to-plot ratio. A two-floor-capped villa on a generous footprint feels categorically different from a stacked unit, regardless of interior square footage. DLF Hyde Park scores exceptionally well here due to low-density planning controls.
+            </p>
+          </div>
+          <div class="triangle-card">
+            <span class="triangle-corner-tag">Pillar 2</span>
+            <h3>Lifestyle</h3>
+            <p>
+              The scale and quality of shared clubhouse and amenity infrastructure, not just private unit finishes. DLF's 9,000 sq yd lifestyle club anchors lifestyle value, while Omaxe Mulberry prioritizes private indoor acreage.
+            </p>
+          </div>
+          <div class="triangle-card">
+            <span class="triangle-corner-tag">Pillar 3</span>
+            <h3>Liquidity</h3>
+            <p>
+              How active the actual resale and rental market is, not just how prestigious the address sounds. DLF Hyde Park's mature resident base offers reliable secondary liquidity, whereas Omaxe Mulberry trades on rare, high-ticket private negotiations.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          Neither premium is "unjustified" — they're pricing in different things, and the right pick depends on whether you value living-experience density, resale flexibility, or maximum floor area more.
+        </p>
+
+        <p>
+          <strong>A note on liquidity that's worth being honest about:</strong> even DLF Hyde Park's comparatively active resale market operates on a villa/bungalow timeline, not a flat's timeline — expect a sale process measured in months, not weeks, at this price point regardless of which project you choose. This is a genuinely illiquid asset class relative to mainstream apartments, and buyers should plan an exit timeline accordingly rather than assuming prestige alone guarantees a fast sale.
+        </p>
+
+        <!-- Section 5: FAQs -->
+        <section class="faq-section">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>How much does a villa cost in New Chandigarh?</span>
+                <span class="faq-toggle-icon">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>At the ₹1.5Cr+ tier, DLF Hyde Park Bungalows start around ₹1.74 crore for a 1,884 sq ft 3 BHK villa, while Omaxe Mulberry Villas' larger 4 BHK duplex units currently list from roughly ₹4.85 crore to ₹7.62 crore.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>Which builder offers the best villas in New Chandigarh?</span>
+                <span class="faq-toggle-icon">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Neither is categorically better — DLF Hyde Park offers a more mature township with stronger resale liquidity; Omaxe Mulberry offers considerably larger unit sizes (up to 5,850 sq ft) and has shown strong appreciation from its original launch pricing.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>What amenities do luxury villas in New Chandigarh actually offer?</span>
+                <span class="faq-toggle-icon">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Specifics vary by project — DLF Hyde Park Bungalows include a clubhouse, tennis and badminton courts, a landscaped garden, and 24-hour security and power backup, with the broader Estate operating a larger shared lifestyle club (approx. 9,000 sq yds). Confirm which amenities are included for your specific villa rather than assuming township-wide access.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>Is the premium for a New Chandigarh villa actually justified?</span>
+                <span class="faq-toggle-icon">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>It depends on what you value most — plot size and low-density living, shared amenity scale, or resale liquidity. Each project in this segment trades these off differently rather than one being objectively "worth more."</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>How liquid is this segment if I need to sell?</span>
+                <span class="faq-toggle-icon">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Less liquid than mainstream apartments even in the more active projects — plan for a sale timeline measured in months, not weeks, at this price point.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Section 6: Related Reports -->
+        <div class="related-reports-card">
+          <span class="related-reports-eyebrow">Related Reports</span>
+          <ul class="related-reports-list">
+            <li><a href="../new-chandigarh-mullanpur-property-rates-2026.html" class="related-report-link">New Chandigarh (Mullanpur) Property Rates in 2026: A Full Breakdown</a></li>
+            <li><a href="../best-sector-to-invest-chandigarh-roi.html" class="related-report-link">Which Chandigarh Sector Gives the Best ROI in 2026?</a></li>
+            <li><a href="../verify-plot-ownership-chandigarh.html" class="related-report-link">Plots for Sale in Chandigarh: How to Verify Ownership Before You Buy</a></li>
+            <li><a href="../gmada-eco-city-plots-explained.html" class="related-report-link">GMADA Eco City Plots Explained: Scheme, Process, and Risks</a></li>
+            <li><a href="../under-construction-projects-mohali-2026.html" class="related-report-link">Under-Construction Projects in Mohali Worth Watching in 2026</a></li>
+          </ul>
+        </div>
+
+        <!-- Section 7: Disclaimer -->
+        <p class="article-disclaimer">
+          This report reflects publicly listed project and pricing data as of October 2026 and does not constitute financial or investment advice. Villa and plot pricing, availability, and amenity access can vary by specific unit and sub-phase — verify current details directly with the builder or an independent site visit before purchase. Reviewed and refreshed quarterly.
+        </p>
+
+        <!-- Navigation Actions -->
+        <div class="article-bottom-actions">
+          <a href="../blog.html" class="pill-btn pill-btn-outline">← Back to All Articles</a>
+          <a href="../buy.html" class="pill-btn pill-btn-black">Explore New Chandigarh Villas →</a>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- 4. FOOTER -->
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>PropNexus</h3>
+          <p>Precision intelligence and high-conviction luxury advisory across Chandigarh, Mohali, Panchkula, and New Chandigarh.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html#portfolio">All Residences</a></li>
+            <li><a href="../buy.html">Buy Properties</a></li>
+            <li><a href="../sell.html">Sell Your Property</a></li>
+            <li><a href="../rent.html">Rent Luxury Homes</a></li>
+            <li><a href="../about.html">About &amp; Advisors</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Intelligence</h4>
+          <ul class="footer-links">
+            <li><a href="../blog.html">Market Reports</a></li>
+            <li><a href="../blog.html">Sector ROI Index</a></li>
+            <li><a href="../blog.html">GMADA Allotment Guide</a></li>
+            <li><a href="../blog.html">Escrow &amp; Wealth Desk</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Head Office</h4>
+          <ul class="footer-links">
+            <li>SCO 45, Sector 17, Chandigarh, India 160017</li>
+            <li><a href="tel:+911724567890">+91 172 456 7890</a></li>
+            <li><a href="mailto:hello@propnexus.in">hello@propnexus.in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-wordmark-wrap"><div class="footer-oversized-wordmark">PROPNEXUS</div></div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 PropNexus India Pvt. Ltd. All rights reserved. RERA Registered Advisory.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
+        const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(ScrollTrigger);
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('siteHeader');
+        if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
